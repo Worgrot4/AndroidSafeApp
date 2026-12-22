@@ -1,0 +1,477 @@
+{
+  "task": "T16",
+  "status": "completed_and_locally_verified",
+  "acceptance": "ready_for_review",
+  "verified_on": "2026-11-16",
+  "verified_at": "2026-11-17T03:29:56.072208+00:00",
+  "base_commit": "19b5bdb74cf85d1a6fce974404ca9b9b1b4f6b3d",
+  "working_tree_changes_not_committed": true,
+  "dataset_version": "1.0.0",
+  "corpus_version": "1.0.0",
+  "source_manifest_sha256": "665f76831c79ba31966cc3d2e138ec6aec7e1e7d38f1a30717a35ce750bf59cd",
+  "source_lock_sha256": "ececd4e050665adb1f338cb193a59a37cbed09441404b31cf2d0a68a92495072",
+  "schema_version": "1.0.0",
+  "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f",
+  "extraction_source_sha256": "6e3f870ee7c01a5a66e2377447e42992621db3b5655e4ead6115fa4a8be7a73f",
+  "summary": {
+    "total": 10000,
+    "successful": 9957,
+    "failed": 43,
+    "failure_rate": 0.0043,
+    "errors": {
+      "parse_failed": {
+        "count": 23,
+        "rate_of_all_inputs": 0.0023,
+        "rate_of_failures": 0.5348837209302325
+      },
+      "runtime_failed": {
+        "count": 20,
+        "rate_of_all_inputs": 0.002,
+        "rate_of_failures": 0.46511627906976744
+      }
+    },
+    "by_partition": {
+      "test": {
+        "errors": {
+          "parse_failed": {
+            "count": 1,
+            "rate_of_all_inputs": 0.001,
+            "rate_of_failures": 0.3333333333333333
+          },
+          "runtime_failed": {
+            "count": 2,
+            "rate_of_all_inputs": 0.002,
+            "rate_of_failures": 0.6666666666666666
+          }
+        },
+        "failed": 3,
+        "failure_rate": 0.003,
+        "successful": 997,
+        "total": 1000
+      },
+      "train": {
+        "errors": {
+          "parse_failed": {
+            "count": 17,
+            "rate_of_all_inputs": 0.002125,
+            "rate_of_failures": 0.5151515151515151
+          },
+          "runtime_failed": {
+            "count": 16,
+            "rate_of_all_inputs": 0.002,
+            "rate_of_failures": 0.48484848484848486
+          }
+        },
+        "failed": 33,
+        "failure_rate": 0.004125,
+        "successful": 7967,
+        "total": 8000
+      },
+      "validation": {
+        "errors": {
+          "parse_failed": {
+            "count": 5,
+            "rate_of_all_inputs": 0.005,
+            "rate_of_failures": 0.7142857142857143
+          },
+          "runtime_failed": {
+            "count": 2,
+            "rate_of_all_inputs": 0.002,
+            "rate_of_failures": 0.2857142857142857
+          }
+        },
+        "failed": 7,
+        "failure_rate": 0.007,
+        "successful": 993,
+        "total": 1000
+      }
+    },
+    "by_label": {
+      "benign": {
+        "errors": {
+          "runtime_failed": {
+            "count": 7,
+            "rate_of_all_inputs": 0.0013790386130811663,
+            "rate_of_failures": 1.0
+          }
+        },
+        "failed": 7,
+        "failure_rate": 0.0013790386130811663,
+        "successful": 5069,
+        "total": 5076
+      },
+      "malicious": {
+        "errors": {
+          "parse_failed": {
+            "count": 23,
+            "rate_of_all_inputs": 0.004670999187652315,
+            "rate_of_failures": 0.6388888888888888
+          },
+          "runtime_failed": {
+            "count": 13,
+            "rate_of_all_inputs": 0.0026401299756295695,
+            "rate_of_failures": 0.3611111111111111
+          }
+        },
+        "failed": 36,
+        "failure_rate": 0.007311129163281885,
+        "successful": 4888,
+        "total": 4924
+      }
+    },
+    "by_partition_and_label": {
+      "test": {
+        "benign": {
+          "errors": {
+            "runtime_failed": {
+              "count": 1,
+              "rate_of_all_inputs": 0.001968503937007874,
+              "rate_of_failures": 1.0
+            }
+          },
+          "failed": 1,
+          "failure_rate": 0.001968503937007874,
+          "successful": 507,
+          "total": 508
+        },
+        "malicious": {
+          "errors": {
+            "parse_failed": {
+              "count": 1,
+              "rate_of_all_inputs": 0.0020325203252032522,
+              "rate_of_failures": 0.5
+            },
+            "runtime_failed": {
+              "count": 1,
+              "rate_of_all_inputs": 0.0020325203252032522,
+              "rate_of_failures": 0.5
+            }
+          },
+          "failed": 2,
+          "failure_rate": 0.0040650406504065045,
+          "successful": 490,
+          "total": 492
+        }
+      },
+      "train": {
+        "benign": {
+          "errors": {
+            "runtime_failed": {
+              "count": 5,
+              "rate_of_all_inputs": 0.0012315270935960591,
+              "rate_of_failures": 1.0
+            }
+          },
+          "failed": 5,
+          "failure_rate": 0.0012315270935960591,
+          "successful": 4055,
+          "total": 4060
+        },
+        "malicious": {
+          "errors": {
+            "parse_failed": {
+              "count": 17,
+              "rate_of_all_inputs": 0.004314720812182741,
+              "rate_of_failures": 0.6071428571428571
+            },
+            "runtime_failed": {
+              "count": 11,
+              "rate_of_all_inputs": 0.0027918781725888324,
+              "rate_of_failures": 0.39285714285714285
+            }
+          },
+          "failed": 28,
+          "failure_rate": 0.007106598984771574,
+          "successful": 3912,
+          "total": 3940
+        }
+      },
+      "validation": {
+        "benign": {
+          "errors": {
+            "runtime_failed": {
+              "count": 1,
+              "rate_of_all_inputs": 0.001968503937007874,
+              "rate_of_failures": 1.0
+            }
+          },
+          "failed": 1,
+          "failure_rate": 0.001968503937007874,
+          "successful": 507,
+          "total": 508
+        },
+        "malicious": {
+          "errors": {
+            "parse_failed": {
+              "count": 5,
+              "rate_of_all_inputs": 0.01016260162601626,
+              "rate_of_failures": 0.8333333333333334
+            },
+            "runtime_failed": {
+              "count": 1,
+              "rate_of_all_inputs": 0.0020325203252032522,
+              "rate_of_failures": 0.16666666666666666
+            }
+          },
+          "failed": 6,
+          "failure_rate": 0.012195121951219513,
+          "successful": 486,
+          "total": 492
+        }
+      }
+    }
+  },
+  "quality": {
+    "features_per_successful_row": 30,
+    "validated_feature_values": 298710,
+    "successful_rows_with_missing_or_invalid_fields": 0,
+    "missing_feature_counts": {
+      "api_crypto_count": 0,
+      "api_dynamic_loading_count": 0,
+      "api_native_call_count": 0,
+      "api_reflection_count": 0,
+      "has_native_library": 0,
+      "manifest_activity_count": 0,
+      "manifest_provider_count": 0,
+      "manifest_receiver_count": 0,
+      "manifest_service_count": 0,
+      "obfuscated_string_count": 0,
+      "permission_access_coarse_location": 0,
+      "permission_access_fine_location": 0,
+      "permission_access_network_state": 0,
+      "permission_call_phone": 0,
+      "permission_camera": 0,
+      "permission_internet": 0,
+      "permission_read_call_log": 0,
+      "permission_read_contacts": 0,
+      "permission_read_external_storage": 0,
+      "permission_read_phone_state": 0,
+      "permission_read_sms": 0,
+      "permission_receive_boot_completed": 0,
+      "permission_receive_sms": 0,
+      "permission_record_audio": 0,
+      "permission_request_install_packages": 0,
+      "permission_send_sms": 0,
+      "permission_system_alert_window": 0,
+      "permission_write_call_log": 0,
+      "permission_write_contacts": 0,
+      "permission_write_external_storage": 0
+    },
+    "invalid_feature_counts": {
+      "api_crypto_count": 0,
+      "api_dynamic_loading_count": 0,
+      "api_native_call_count": 0,
+      "api_reflection_count": 0,
+      "has_native_library": 0,
+      "manifest_activity_count": 0,
+      "manifest_provider_count": 0,
+      "manifest_receiver_count": 0,
+      "manifest_service_count": 0,
+      "obfuscated_string_count": 0,
+      "permission_access_coarse_location": 0,
+      "permission_access_fine_location": 0,
+      "permission_access_network_state": 0,
+      "permission_call_phone": 0,
+      "permission_camera": 0,
+      "permission_internet": 0,
+      "permission_read_call_log": 0,
+      "permission_read_contacts": 0,
+      "permission_read_external_storage": 0,
+      "permission_read_phone_state": 0,
+      "permission_read_sms": 0,
+      "permission_receive_boot_completed": 0,
+      "permission_receive_sms": 0,
+      "permission_record_audio": 0,
+      "permission_request_install_packages": 0,
+      "permission_send_sms": 0,
+      "permission_system_alert_window": 0,
+      "permission_write_call_log": 0,
+      "permission_write_contacts": 0,
+      "permission_write_external_storage": 0
+    },
+    "unavailable_feature_values_from_failed_extraction": 1290,
+    "failed_rows_have_no_vector": true,
+    "duplicate_rows": 0,
+    "all_source_samples_accounted_for": true,
+    "original_labels_groups_and_partitions_preserved": true,
+    "split_reallocated": false,
+    "test_feature_distributions_or_model_outcomes_inspected": false
+  },
+  "timing": {
+    "benchmark": {
+      "four_workers": {
+        "summary": {
+          "extrapolated_10000_wall_hours": 1.051322428634362,
+          "failed": 0,
+          "mean_task_seconds": 1.5023529996571596,
+          "median_task_seconds": 1.4990582290338352,
+          "p95_task_seconds": 1.8128244589897804,
+          "samples": 120,
+          "source": "class/size-stratified training sample; extrapolation not a guarantee",
+          "successful": 120,
+          "throughput_apks_per_second": 2.6421749428346466,
+          "training_only": true,
+          "wall_seconds": 45.41712891700445,
+          "workers": 4
+        },
+        "private_summary": {
+          "path": ".private/features/timing/summary.json",
+          "sha256": "4e529a126b76b827344f29a7ac2c59858ab97bc8615f160c4d42d7c0994ecbe9"
+        },
+        "selection_sha256": "1c85975d45a856a5a833221682d9ae8ced8cae5488122ac663a813ee6591f55e"
+      },
+      "eight_workers": {
+        "summary": {
+          "extrapolated_10000_wall_hours": 1.0170043576390189,
+          "failed": 0,
+          "mean_task_seconds": 2.886996152104014,
+          "median_task_seconds": 2.847303771006409,
+          "p95_task_seconds": 3.471333916997537,
+          "samples": 120,
+          "source": "class/size-stratified training sample; extrapolation not a guarantee",
+          "successful": 120,
+          "throughput_apks_per_second": 2.731333211026159,
+          "training_only": true,
+          "wall_seconds": 43.93458825000562,
+          "workers": 8
+        },
+        "private_summary": {
+          "path": ".private/features/timing8/summary.json",
+          "sha256": "f54e0ebc87704d9f910da76a2eaf46158c2936f843d6a759a8a5cd9396d4828e"
+        },
+        "selection_sha256": "1c85975d45a856a5a833221682d9ae8ced8cae5488122ac663a813ee6591f55e"
+      }
+    },
+    "extraction_runs": [
+      {
+        "elapsed_seconds": 2.054585,
+        "new_records": 4,
+        "previously_completed": 0,
+        "started_at": "2026-11-17T00:21:47.231632+00:00",
+        "workers": 4
+      },
+      {
+        "elapsed_seconds": 4692.989953,
+        "new_records": 9996,
+        "previously_completed": 4,
+        "started_at": "2026-11-17T00:22:05.687534+00:00",
+        "workers": 4
+      }
+    ],
+    "full_resume_run_wall_seconds": 4692.989953,
+    "all_extraction_sessions_wall_seconds": 4695.044538,
+    "mean_task_seconds": 1.8770669199,
+    "median_task_seconds": 1.5427275,
+    "p95_task_seconds": 4.319089,
+    "max_task_seconds": 21.287551,
+    "notes": "The 120-sample benchmark used training-only class/size strata. Four workers selected; later throughput slowed. Times include local intake/parsing, not deployment latency."
+  },
+  "runtime": {
+    "os": "Darwin",
+    "python": "3.12.16",
+    "java": "25.0.1",
+    "apktool": "2.12.1",
+    "dependencies": {
+      "androguard": "4.1.3",
+      "defusedxml": "0.7.1"
+    }
+  },
+  "release": {
+    "private_root": ".private/features/v1",
+    "dataset_sha256": "cd1cf9a49bea68176fcf7de0954955556f0f0619b15355442f4ebb296fef192d",
+    "lock_sha256": "951e7d9dae58ec1dc939e160564a7325eb64d936701f87c8f6d7c45c8bb7d108",
+    "config_sha256": "730fa570cd87b0bf404110535f4aa103213fc8959153c86c21630e0c2d609e6e",
+    "artifacts": {
+      "audit.json": "542807d84c13db88b9e18e22b5354723bdf55799ef1e76fe84f49e1ce5ff06df",
+      "failures.jsonl": "66a472fb9ba99fc0c9b1cf80e5baa3381ca85eca9fad2d1a5473549d331baac8",
+      "test.csv": "cacfeb127bc0f43ab520e6fe13cce5512b3e338e1aeae3484e2c02fb20c9a475",
+      "train.csv": "d6281d574f949dc19243024734d3f9951bb09d34e59ab71aa1717e0be68483d9",
+      "validation.csv": "43e9c494cefcf3b8a6b6fc790cdf71929b61bc4af839329c00fd4d6c0f3f504c"
+    },
+    "dataset_columns": [
+      "sha256",
+      "label",
+      "label_kind",
+      "partition",
+      "group_id",
+      "permission_read_sms",
+      "permission_send_sms",
+      "permission_receive_sms",
+      "permission_read_contacts",
+      "permission_write_contacts",
+      "permission_read_call_log",
+      "permission_write_call_log",
+      "permission_call_phone",
+      "permission_record_audio",
+      "permission_camera",
+      "permission_access_fine_location",
+      "permission_access_coarse_location",
+      "permission_read_phone_state",
+      "permission_internet",
+      "permission_access_network_state",
+      "permission_write_external_storage",
+      "permission_read_external_storage",
+      "permission_request_install_packages",
+      "permission_system_alert_window",
+      "permission_receive_boot_completed",
+      "api_reflection_count",
+      "api_dynamic_loading_count",
+      "api_crypto_count",
+      "api_native_call_count",
+      "obfuscated_string_count",
+      "manifest_activity_count",
+      "manifest_service_count",
+      "manifest_receiver_count",
+      "manifest_provider_count",
+      "has_native_library"
+    ]
+  },
+  "checks": {
+    "python_full_suite": {
+      "passed": 409,
+      "skipped": 3,
+      "failed": 0,
+      "real_apktool_integration_enabled": true,
+      "skips": "Windows-specific DACL/junction cases",
+      "warnings": "One existing Starlette/AnyIO deprecation warning"
+    },
+    "ruff": "passed",
+    "pip_check": "passed",
+    "private_artifact_index_guard": "passed",
+    "source_corpus_byte_and_lock_verification": "passed",
+    "release_export_and_verification": "passed",
+    "independent_csv_failure_membership_and_metadata_reconciliation": "passed",
+    "work_directory_empty": true,
+    "remote_ci": "not checked",
+    "cross_platform": "not verified in this run"
+  },
+  "source_artifact_sha256": {
+    "docs/feature-dataset.md": "ab1f8653416b96af41a91ce00bec53dc09e2958e5be455038e8097e07eacb4f5",
+    "scripts/benchmark_feature_extraction.py": "748890ac90568e45c139825047cd45a6910055a01f960d0deabc3ba14f2381f4",
+    "src/androidsafe/__init__.py": "d0c49f1b0aa1c9965a6eaf585af695ca7aedc0ccf85be3fcb446831f380e81fc",
+    "src/androidsafe/_analysis_worker.py": "373e1cfcb41a90644a517a4bb4d4ba7949d65a9a9af706774960376b492128ef",
+    "src/androidsafe/_intake_worker.py": "0707cff043e2a88b7e238fcb5c13a4db954cd076d335ae12cf06d24b8569a2b7",
+    "src/androidsafe/analysis.py": "040bc864c56851245ebaeca5dd6b9bb0724f2e99e0e166fd5de22d7906560968",
+    "src/androidsafe/apk_validation.py": "8a82697a0c1865c7dd31cf8296aad8c448bfec16c5fac345a4785be419594b96",
+    "src/androidsafe/config.py": "22111b824e7e49e1b23e6abff2781580af4fe8d5f594a2682db20ce0a3b5608e",
+    "src/androidsafe/contracts/feature-contract-1.0.0.json": "c59f0a15d203c952c34a867a648e4409372331a86ff00031e40035376746aa0e",
+    "src/androidsafe/extractor.py": "0219c6e3e716ab0cc816a67a0513d048427ebbd5d5d65c5384a90c19b082b504",
+    "src/androidsafe/feature_dataset.py": "b7d23236c9371c79a695a230e68a5ade9cc8d28618880af782829417b97f808b",
+    "src/androidsafe/feature_schema.py": "70163ddc8ffd6718a78bbd5b22c4838518eff4e024be15ab0676a94f303af00c",
+    "src/androidsafe/permissions.py": "85507338ea471046cf379e71c7c9b44ad48383426eeeb32a975044fbd3e95d81",
+    "src/androidsafe/process_limits.py": "6873eefa00bd518b81faddd4e5dcbe0bcf52324b6b2ce1dedb364cce44424a50",
+    "src/androidsafe/runtime.py": "2ceca8d6beacf821c7a1ab5dbe98ad36cab364e4ecc137d8b30690b1530cf309",
+    "src/androidsafe/storage.py": "b1a0e57ef7d6679d1615d4ed60a9486e5693bc0d39ad21104af5e5e70a7a093f",
+    "src/androidsafe/tools.py": "4ea2a2d21a537b8377cebbec0d74e4fe9fba8b955717cb4e7d78f79a32d5e855",
+    "tests/test_feature_dataset.py": "9bfebc28a0afca63583b6e57b058f39d9cbb6a3c9f043855fdc86617af62e20a",
+    "tests/test_feature_timing.py": "f5542482bd62c7aeeeb8cbb1c47897d88a161bc184e0711825476fda3dcedd16"
+  },
+  "limits": [
+    "Historical weak VT labels, small-APK selection bias, incomplete family annotations and grouping limits are inherited from T15.",
+    "Parser-side exceptions use coarse parse_failed; runtime_failed does not establish a specific underlying cause. No fine-grained cause is inferred from suppressed logs.",
+    "Missing/invalid field diagnostics apply to emitted successful-shaped payloads. Failed parses expose no partial vector; 1290 values remain unavailable rather than imputed.",
+    "No APK code executed, no model training/calibration/evaluation performed, no dataset ZIPs copied or imported.",
+    "Local subprocess controls do not complete T05 filesystem/network isolation.",
+    "Failures remain excluded in the original split; no label-dependent retries, replacements or repartitioning were performed."
+  ]
+}

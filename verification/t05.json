@@ -1,0 +1,50 @@
+{
+  "task": "T05",
+  "status": "partial",
+  "scope": "Private storage, retention and local worker preparation",
+  "validation_date": "2026-11-13",
+  "validation_platform": "macOS",
+  "checks": {
+    "pytest": {
+      "command": "APKTOOL_JAR=<installed pinned JAR> python -m pytest -q",
+      "passed": 308,
+      "skipped": 3,
+      "failed": 0,
+      "real_tool_integration_enabled": true,
+      "fixtures": "Generated synthetic APKs; no model-performance claims"
+    },
+    "ruff": "passed",
+    "repository_guard": "passed",
+    "pip_check": "passed",
+    "diff_whitespace": "passed",
+    "local_managed_storage_permissions": {
+      "directories_checked": 7,
+      "regular_files_checked": 22,
+      "directory_mode": "0700",
+      "file_mode": "0600",
+      "mode_failures": 0
+    }
+  },
+  "verified_behaviors": [
+    "Intake validation excludes inherited API credentials and Python/Java options",
+    "Storage initialization repairs POSIX directory permissions",
+    "Retention is dry-run by default and respects the exclusive age cutoff",
+    "Retention preflight rejects links, hardlinks, directories and special files",
+    "Retention preserves corpus samples, manifests, locks and installed tools",
+    "Analyzer capture, deadline, scratch limits and ordinary cleanup tests pass"
+  ],
+  "deferred": [
+    "Host selection and provisioning of the intended Linux analysis worker",
+    "OS-enforced filesystem and network isolation",
+    "CPU quota and aggregate process-tree memory enforcement",
+    "Denial and resource-termination acceptance checks on the selected worker",
+    "Deployment and teammate access"
+  ],
+  "limitations": [
+    "Local subprocesses retain the account's filesystem and network privileges",
+    "Resource enforcement varies by platform; scratch monitoring is not a disk quota",
+    "Local macOS results do not establish Windows/Linux or remote CI results",
+    "Cleanup is explicit; no retention scheduler is installed",
+    "No Docker configuration is included"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "task": "T11",
+  "status": "checkpoint_ready_for_review",
+  "original_due_date": "2026-11-03",
+  "verified_on": "2026-11-16",
+  "verified_at": "2026-11-16T23:04:05.534605+00:00",
+  "head_commit": "e9aef055176c236f792709349668ffd00a7a30bf",
+  "working_tree_not_committed": true,
+  "checkpoint_document": "docs/t11-checkpoint.md",
+  "demo_command": ".venv/bin/python scripts/demo_pipeline_checkpoint.py",
+  "replay": {
+    "task": "T11",
+    "run_id": "20261116T230216521674Z",
+    "passed": true,
+    "purpose": "Static parsing and real feature vectors; no classification or accuracy claim",
+    "pilot_records_verified": 11,
+    "weak_labels": {
+      "benign": 6,
+      "malicious": 5
+    },
+    "parser_counts": {
+      "succeeded": 10,
+      "failed": 1
+    },
+    "feature_comparisons": 300,
+    "feature_mismatches": 0,
+    "schema_version": "1.0.0",
+    "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f",
+    "reference": {
+      "path": ".private/pilot/audit.json",
+      "sha256": "b556312da1441534673d25603c71680e35155969b1d66f91f7c2e6f83eb57eaf",
+      "comparison": "Fresh extraction versus pinned independently checked values; the independent disassembler was not rerun"
+    },
+    "successful_vectors_by_weak_label": {
+      "benign": 5,
+      "malicious": 5
+    },
+    "failed_samples_have_no_vector": true
+  },
+  "private_evidence": {
+    "summary.json": {
+      "path": ".private/checkpoints/t11/20261116T230216521674Z/summary.json",
+      "sha256": "b92e1049a7eaca3926e1fb60cd2d4bfbcb64e53a6ddf41a655812b6d77d2dc69"
+    },
+    "replay.json": {
+      "path": ".private/checkpoints/t11/20261116T230216521674Z/replay.json",
+      "sha256": "00f838e53ef63301d58408fdedc85fd5054815a04ea3d0c1887d933037bb1b1a"
+    },
+    "pilot-audit.json": {
+      "path": ".private/checkpoints/t11/20261116T230216521674Z/pilot-audit.json",
+      "sha256": "088280c1b2219b5808336ee6758f8dc8712fcd9be9655b3cb0ad7fb062e09cf6"
+    }
+  },
+  "runtime": {
+    "os": "Darwin",
+    "python": "3.12.16",
+    "java": "25.0.1",
+    "apktool": "2.12.1",
+    "androguard": "4.1.3"
+  },
+  "checks": {
+    "python_full_suite": {
+      "passed": 389,
+      "skipped": 3,
+      "failed": 0,
+      "real_apktool_integration_enabled": true,
+      "skips": "Two Windows DACL cases and one Windows junction case",
+      "warnings": "One third-party Starlette/AnyIO deprecation warning"
+    },
+    "ruff": "passed",
+    "pip_check": "passed",
+    "private_artifact_index_guard": "passed",
+    "git_diff_check": "passed",
+    "hosted_ci": "not rechecked",
+    "cross_platform": "not verified in this run"
+  },
+  "implementation_source_files": [
+    "scripts/demo_pipeline_checkpoint.py",
+    "src/androidsafe/__init__.py",
+    "src/androidsafe/_analysis_worker.py",
+    "src/androidsafe/_intake_worker.py",
+    "src/androidsafe/analysis.py",
+    "src/androidsafe/apk_validation.py",
+    "src/androidsafe/config.py",
+    "src/androidsafe/contracts/feature-contract-1.0.0.json",
+    "src/androidsafe/contracts/pilot-policy-1.0.0.json",
+    "src/androidsafe/extractor.py",
+    "src/androidsafe/feature_schema.py",
+    "src/androidsafe/intake.py",
+    "src/androidsafe/permissions.py",
+    "src/androidsafe/pilot.py",
+    "src/androidsafe/process_limits.py",
+    "src/androidsafe/repository_guard.py",
+    "src/androidsafe/runtime.py",
+    "src/androidsafe/storage.py",
+    "src/androidsafe/tools.py"
+  ],
+  "implementation_source_sha256": "9641f04942fa7ac24fd08651d591391c55c78106c63d2e53d0c255b8cfc75821",
+  "implementation_fingerprint_rule": "SHA-256 over sorted source path UTF-8 bytes, NUL, then file bytes",
+  "limits": [
+    "No APK code executed; static parsing only.",
+    "Fresh vectors compared to pinned independent reference values; independent disassembly was not rerun.",
+    "Historical VT labels are weak proxies; no classification or detection-quality claims.",
+    "Restricted filesystem/network isolation remains T05 work.",
+    "T09 contract approval and checkpoint acceptance remain pending.",
+    "No original pilot, corpus or dataset ZIPs modified."
+  ],
+  "acceptance": "pending"
+}

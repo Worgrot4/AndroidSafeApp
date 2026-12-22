@@ -1,0 +1,71 @@
+{
+  "acceptance": "ready_for_review_provider_independent_scope",
+  "additional_apk_data_required_for_this_checkpoint": false,
+  "base_commit": "b541072",
+  "checks": {
+    "focused_explanation_cases_passed": 23,
+    "git_diff_check": "passed",
+    "private_artifact_guard": "passed",
+    "python_full_suite": {
+      "failed": 0,
+      "passed": 463,
+      "real_apktool_integration_enabled": true,
+      "seconds": 32.14,
+      "skipped": 3,
+      "warnings": "One existing Starlette/AnyIO deprecation warning"
+    },
+    "remote_ci": "not run",
+    "ruff": "passed"
+  },
+  "compatible_t25_followup": {
+    "change": "Optional execution-only idempotency key; grounding/response semantics unchanged.",
+    "latest_full_suite_passed": 482,
+    "latest_full_suite_skipped": 3
+  },
+  "grounding": {
+    "claim_limit": 6,
+    "evidence_ids": "f00..f29, bound to current schema and exact vector values",
+    "free_form_provider_prose_published": false,
+    "method": "validated numeric evidence selection with closed server-rendered templates",
+    "model_causal_attribution_claimed": false,
+    "raw_apk_text_in_prompt": false,
+    "rendered_text_character_limit": 8000,
+    "response_byte_limit": 16384,
+    "verdict_overrides_allowed": false
+  },
+  "limits": [
+    "Tests establish constrained response validation, not general LLM factual accuracy.",
+    "A trusted local provider adapter executes with its host privileges; this interface is not a sandbox.",
+    "Static vector validation does not independently establish scan/sample provenance."
+  ],
+  "prompt_version": "1.0.0",
+  "provider": {
+    "deterministic_test_providers_only": true,
+    "hard_wall_clock_enforcement": "T25, not T24",
+    "live_provider_calls_made": 0,
+    "live_provider_configured": false,
+    "requested_max_output_tokens": 512,
+    "requested_timeout_seconds": 15,
+    "selection": "undecided; provider-pluggable first per user"
+  },
+  "remaining": [
+    "Live provider adapter and approved-input evaluation after provider/model selection.",
+    "T25 borderline-only scheduling, wall-clock limits, retries/budgets and fallback.",
+    "End-to-end inference/queue deployment remains outside this stateless service."
+  ],
+  "response_schema_sha256": "5bf1de9cc265c28b6c506330f2df6c645004d8a1547ea94381693381a973046a",
+  "response_version": "1.0.0",
+  "source_artifact_sha256": {
+    "docs/explanations.md": "98d30508990c518daddcf95df5764862dd2741eb03b6c80d3e4d5372eed569c6",
+    "src/androidsafe/contracts/explanation-response-1.0.0.json": "a136d044b8d28450377e77e6d0e148752e1896f5d58b1fb8a2e22070b44772f8",
+    "src/androidsafe/explanations.py": "a5995898888338259730965fe4334e8af254741860324bf431a979b63702d3f7",
+    "src/androidsafe/prompts/explanation-1.0.0.txt": "0b3006186edcd517aa8ecd679dd8a2a1455ac50b0e914a25e9a9a34f30022534",
+    "tests/test_explanations.py": "a9ada6bf98b5ee27853aedad892cf3c1ad629db52a03a513647e7bb303501d80"
+  },
+  "status": "provider_independent_checkpoint_locally_verified",
+  "system_prompt_sha256": "0b3006186edcd517aa8ecd679dd8a2a1455ac50b0e914a25e9a9a34f30022534",
+  "task": "T24",
+  "verified_at": "2026-11-25T21:50:06.787478+00:00",
+  "verified_on": "2026-11-25",
+  "working_tree_changes_not_committed": true
+}

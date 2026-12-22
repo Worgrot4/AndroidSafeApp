@@ -1,0 +1,32 @@
+{
+  "name": "androidsafe-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^26.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -b",
+    "lint": "oxlint --deny-warnings src vite.config.ts",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "check": "npm run lint && npm test && npm run build",
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "amazon-cognito-identity-js": "^6.3.22",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "oxlint": "1.92.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.6"
+  }
+}

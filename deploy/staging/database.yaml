@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: AndroidSafe private staging PostgreSQL and service log groups
+Parameters:
+  Vpc:
+    Type: AWS::EC2::VPC::Id
+  PrivateSubnets:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Private subnets in at least two availability zones
+  ServiceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Security group attached to the private API and worker hosts
+Resources:
+  DatabaseSubnets:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: AndroidSafe private staging subnets
+      SubnetIds: !Ref PrivateSubnets
+  DatabaseSecurity:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PostgreSQL from AndroidSafe services
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref ServiceSecurityGroup
+  Database:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: postgres
+      DBName: androidsafe
+      DBInstanceClass: db.t4g.micro
+      AllocatedStorage: '20'
+      StorageEncrypted: true
+      PubliclyAccessible: false
+      MasterUsername: stagingadmin
+      ManageMasterUserPassword: true
+      BackupRetentionPeriod: 7
+      DBSubnetGroupName: !Ref DatabaseSubnets
+      VPCSecurityGroups: [!Ref DatabaseSecurity]
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/androidsafe/${AWS::StackName}/api'
+      RetentionInDays: 7
+  WorkerLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/androidsafe/${AWS::StackName}/worker'
+      RetentionInDays: 7
+Outputs:
+  DatabaseHost:
+    Value: !GetAtt Database.Endpoint.Address
+  AdminSecretArn:
+    Value: !GetAtt Database.MasterUserSecret.SecretArn

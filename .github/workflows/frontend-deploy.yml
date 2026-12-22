@@ -1,0 +1,94 @@
+name: Deploy frontend to CloudFront
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Verify build and AWS access without publishing the site
+        type: boolean
+        required: false
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - "scripts/deploy_frontend.ps1"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate staging deployment settings
+        env:
+          AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          ANDROIDSAFE_FRONTEND_BUCKET: ${{ vars.ANDROIDSAFE_FRONTEND_BUCKET }}
+          ANDROIDSAFE_CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.ANDROIDSAFE_CLOUDFRONT_DISTRIBUTION_ID }}
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_COGNITO_USER_POOL_ID: ${{ vars.VITE_COGNITO_USER_POOL_ID }}
+          VITE_COGNITO_CLIENT_ID: ${{ vars.VITE_COGNITO_CLIENT_ID }}
+        run: |
+          for name in AWS_DEPLOY_ROLE_ARN ANDROIDSAFE_FRONTEND_BUCKET ANDROIDSAFE_CLOUDFRONT_DISTRIBUTION_ID VITE_API_BASE_URL VITE_COGNITO_USER_POOL_ID VITE_COGNITO_CLIENT_ID; do
+            if [ -z "${!name}" ]; then
+              echo "Missing staging environment variable: ${name}" >&2
+              exit 1
+            fi
+          done
+
+      - name: Verify selected deployment role
+        env:
+          AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          expected='arn:aws:iam::865411539731:role/AndroidSafeGitHubDeployRole'
+          if [ "$AWS_DEPLOY_ROLE_ARN" != "$expected" ]; then
+            echo "staging AWS_DEPLOY_ROLE_ARN does not match expected account/role" >&2
+            exit 1
+          fi
+          echo "Selected staging deployment role matches expected account and role."
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build frontend
+        working-directory: frontend
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_COGNITO_USER_POOL_ID: ${{ vars.VITE_COGNITO_USER_POOL_ID }}
+          VITE_COGNITO_CLIENT_ID: ${{ vars.VITE_COGNITO_CLIENT_ID }}
+          VITE_API_UPLOAD_MODE: presigned
+        run: |
+          npm ci
+          npm run check
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+          audience: sts.amazonaws.com
+          role-session-name: github-actions-${{ github.run_id }}
+
+      - name: Verify AWS deployment access
+        env:
+          BUCKET: ${{ vars.ANDROIDSAFE_FRONTEND_BUCKET }}
+        run: |
+          aws sts get-caller-identity --query Account --output text
+          aws s3api head-bucket --bucket "$BUCKET"
+
+      - name: Publish frontend
+        if: ${{ inputs.dry_run != true }}
+        env:
+          BUCKET: ${{ vars.ANDROIDSAFE_FRONTEND_BUCKET }}
+          DISTRIBUTION_ID: ${{ vars.ANDROIDSAFE_CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          aws s3 sync frontend/dist "s3://${BUCKET}" --delete
+          aws cloudfront create-invalidation --distribution-id "${DISTRIBUTION_ID}" --paths '/*'

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+work/
+outputs/
+dist/
+build/
+
+# Frontend dependencies and build caches
+node_modules/
+.vite/
+.playwright-cli/
+*.tsbuildinfo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Data and model artifacts
+data/
+artifacts/
+models/
+.private/
+datasets/
+*.zip
+*.ZIP
+*.apk
+*.APK
+*.aab
+*.dex
+*.odex
+*.vdex
+*.jks
+*.keystore
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

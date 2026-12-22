@@ -1,0 +1,29 @@
+[Unit]
+Description=AndroidSafe private staging scan worker
+After=network-online.target
+
+[Service]
+User=androidsafe
+Group=androidsafe
+WorkingDirectory=/srv/androidsafe
+EnvironmentFile=/run/androidsafe/service.env
+ExecStart=/opt/androidsafe/venv/bin/python -m androidsafe.scan_worker --workspace /srv/androidsafe --policy /etc/androidsafe/analysis-policy.toml --apktool-jar /opt/androidsafe/tools/apktool_2.12.1.jar --calibration-root /srv/androidsafe/.private/models/calibration/v2 --model ${ANDROIDSAFE_MODEL} watch
+Restart=on-failure
+RestartSec=5
+UMask=0077
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CPUQuota=100%
+MemoryMax=1536M
+TasksMax=128
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/androidsafe/.private
+ReadOnlyPaths=/srv/androidsafe/.private/models
+
+[Install]
+WantedBy=multi-user.target

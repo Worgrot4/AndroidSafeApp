@@ -1,0 +1,60 @@
+{
+  "checks": {
+    "full_suite": {
+      "failed": 0,
+      "passed": 487,
+      "seconds": 39.26,
+      "skipped": 3
+    },
+    "git_diff_check": "passed",
+    "private_artifact_guard": "passed",
+    "ruff": "passed",
+    "sequential_real_parser_trained_bundle_checkpoint": "passed"
+  },
+  "integration_parent_commit": "3b899a43b92ec03a612e61b707f8b9766f8ed64f",
+  "not_completed_by_this_commit": [
+    "Live-provider adapter/quality validation",
+    "T19 distributed scheduling and production supervision",
+    "Deployment operating-point selection",
+    "Final held-out performance evaluation"
+  ],
+  "private_dataset_or_model_artifacts_included": false,
+  "reviewed_at": "2026-11-25T22:24:05.827898+00:00",
+  "scope": "T23\u2013T25 local/provider-independent implementation since b541072",
+  "spec": {
+    "acceptance": {
+      "T23": "Calibration uses grouped training OOF scores; thresholds and bands use validation only; final test remains reserved.",
+      "T24": "Validated numeric evidence, cited checked observations, no raw APK-text instruction channel; provider-pluggable scope explicitly chosen.",
+      "T25": "Borderline-only local intents, hard attempt limits and bounded retries, durable expiry and immutable verdict fallback."
+    },
+    "blocking_findings_found": 2,
+    "blocking_findings_remaining": 0,
+    "resolved": [
+      {
+        "fix": "Separate immutable historical identity/claim validation from current execution/publication checks; incompatible pending/in-flight requests fail only explanations.",
+        "issue": "Current prompt/template validation could hide persisted ML verdicts after a service revision.",
+        "severity": "P1"
+      },
+      {
+        "fix": "Validate complete budget and job during guarded routing before atomic scan completion.",
+        "issue": "Malformed explanation budget could fail a valid ML classification at publication.",
+        "severity": "P2"
+      }
+    ]
+  },
+  "standards": {
+    "hard_violations": 0,
+    "nonblocking_judgements": [
+      {
+        "files": [
+          "src/androidsafe/explanation_jobs.py",
+          "src/androidsafe/scan_store.py"
+        ],
+        "finding": "Queue uses store private transaction helpers while store delegates expiry to queue. Shared atomic-record design is valid; a small public mutation interface is a future maintenance improvement.",
+        "smell": "Possible Feature Envy / circular ownership seam"
+      }
+    ]
+  },
+  "upstream_preservation": "Existing upstream known-APK PostgreSQL migration is preserved and excluded from this change.",
+  "verified_on": "2026-11-25"
+}

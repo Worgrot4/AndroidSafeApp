@@ -1,0 +1,111 @@
+{
+  "tasks": [
+    "T08",
+    "T10"
+  ],
+  "verified_on": "2026-11-09",
+  "purpose": "Real APK parsing and feature-contract conformance; no classifier performance evaluation",
+  "runtime": {
+    "execution": "local subprocess; no APK code executed",
+    "python": "3.12.16",
+    "os": "Darwin",
+    "java": "25.0.1",
+    "apktool": "2.12.1",
+    "androguard": "4.1.3"
+  },
+  "schema": {
+    "version": "1.0.0",
+    "fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f"
+  },
+  "implementation_source_sha256": "f8642f1dc03f7d7ce2eca50140889d0579efa068f5ccdf03141bf2fab837eca6",
+  "pilot": {
+    "source": "AndroZoo",
+    "metadata_url": "https://androzoo.uni.lu/static/lists/latest.csv.gz",
+    "selection": "First qualifying small APKs from a bounded metadata prefix; distinct hash and package; replacement retained alongside rejection",
+    "selection_bias": "Small convenience pilot; not representative of a deployment corpus",
+    "label_kind": "weak historical VirusTotal detection-count proxy",
+    "label_policy": {
+      "benign": "vt_detection == 0",
+      "malicious": "vt_detection >= 10",
+      "excluded": "1..9 detections or missing metadata",
+      "limitation": "weak historical AV labels, not verified ground truth"
+    },
+    "downloaded_and_hash_size_verified": 11,
+    "successful_vectors": 10,
+    "successful_vectors_by_weak_label": {
+      "benign": 5,
+      "malicious": 5
+    },
+    "rejected": 1,
+    "rejection_reason": "DEX SHA-1 signature mismatch with valid Adler-32; no partial vector accepted",
+    "duplicate_hashes": 0,
+    "duplicate_packages": 0,
+    "independent_feature_comparisons": 300,
+    "feature_mismatches": 0,
+    "independent_method": "APKTool/baksmali disassembly for exact invocation sites; APKTool manifest XML for flags/components; independent ZIP/DEX-string-table inspection for native flag and long-hex strings"
+  },
+  "checks": {
+    "pytest_passed": 273,
+    "pytest_skipped": 3,
+    "pytest_failed": 0,
+    "real_tool_integration_tests_enabled": true,
+    "ruff": "passed",
+    "private_artifact_guard": "passed",
+    "git_diff_check": "passed",
+    "remote_ci": "not observed",
+    "scope": "T08/T10 commit snapshot including committed T06 prerequisite"
+  },
+  "private_evidence": {
+    "selection.json": {
+      "path": ".private/pilot/selection.json",
+      "sha256": "36d61975ac836977444d49b29bd275be9359b491c83b00d3e175c80f76135d86"
+    },
+    "inventory.json": {
+      "path": ".private/pilot/inventory.json",
+      "sha256": "b392d583640795b09ae919448289a753c93a15cc99366725781c7a220d5a7aaf"
+    },
+    "audit.json": {
+      "path": ".private/pilot/audit.json",
+      "sha256": "b556312da1441534673d25603c71680e35155969b1d66f91f7c2e6f83eb57eaf"
+    },
+    "diagnoses.json": {
+      "path": ".private/pilot/diagnoses.json",
+      "sha256": "6c43d136cf753747b2d4b00dbac39ec0a4e26cb8d7412ba3cd30137abc5acc5d"
+    },
+    "header-checks.json": {
+      "path": ".private/pilot/header-checks.json",
+      "sha256": "663bad1618089b0b09eeb58878b9ed3c0421bd8a78120b7f094a229e1770acef"
+    },
+    "verify.py": {
+      "path": ".private/pilot/verify.py",
+      "sha256": "17122b93b94b131e7f69ff38d46ff9090e3614ed0802c8e643eddfdfe2cfdf88"
+    }
+  },
+  "limitations": [
+    "Weak labels are not verified benign/malware ground truth or family labels.",
+    "This pilot does not establish detection accuracy, split quality or corpus representativeness.",
+    "Local subprocess controls are not a filesystem/network security sandbox.",
+    "T13, T15 and T16-T18 have not been implemented in this change."
+  ],
+  "implementation_fingerprint_rule": "SHA-256 over sorted source path UTF-8 bytes, NUL, then file bytes, for the listed .py/.json files",
+  "implementation_source_files": [
+    "src/androidsafe/__init__.py",
+    "src/androidsafe/_analysis_worker.py",
+    "src/androidsafe/_intake_worker.py",
+    "src/androidsafe/analysis.py",
+    "src/androidsafe/apk_validation.py",
+    "src/androidsafe/config.py",
+    "src/androidsafe/contracts/feature-contract-1.0.0.json",
+    "src/androidsafe/contracts/pilot-policy-1.0.0.json",
+    "src/androidsafe/extractor.py",
+    "src/androidsafe/feature_schema.py",
+    "src/androidsafe/intake.py",
+    "src/androidsafe/permissions.py",
+    "src/androidsafe/pilot.py",
+    "src/androidsafe/process_limits.py",
+    "src/androidsafe/repository_guard.py",
+    "src/androidsafe/runtime.py",
+    "src/androidsafe/storage.py",
+    "src/androidsafe/tools.py"
+  ]
+}

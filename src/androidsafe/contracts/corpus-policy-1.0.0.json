@@ -1,0 +1,33 @@
+{
+  "policy_version": "1.0.0",
+  "inherits_pilot_policy": "1.0.0",
+  "target_samples": 10000,
+  "class_targets": "Aim for equal benign/malicious counts. If one candidate class is exhausted, an explicit fill-class-shortfall acquisition may fill the total using the other class; actual class counts must be reported.",
+  "minimum_annotated_families_target": 4,
+  "labels": {
+    "kind": "weak_vt_proxy",
+    "benign": "vt_detection == 0",
+    "malicious": "vt_detection >= 10",
+    "excluded": "Missing dates/counts, counts 1..9, future scans, or family/binary-label conflicts",
+    "age": "Report original scan dates and ages; historical labels are not rescanned or treated as current ground truth.",
+    "family": "Only SHA-256 joins to a pinned published annotation source; unknown families remain unknown. An annotation is not independent manual verification."
+  },
+  "deduplication": "One record per verified whole-APK SHA-256. Conflicting labels for the same hash fail the audit.",
+  "relatedness": {
+    "keys": ["sha256", "package_name", "primary_dex_sha256", "explicit_related_group"],
+    "rule": "Transitive connected components. Never put one group in more than one partition.",
+    "limits": "Exact primary-DEX and package grouping do not establish absence of all obfuscated or near-duplicate repackaging. Signing certificates and semantic similarity are not audited by this version."
+  },
+  "split": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1,
+    "seed": 42,
+    "allocation": "Deterministic group-size-first allocation minimizing squared label-count deviation; group integrity takes precedence over exact ratios.",
+    "inspected_pilot": "Any group linked by hash, package or primary DEX to the inspected pilot is training-only.",
+    "preprocessing": "Fit preprocessing/scaling/model parameters on training only; tune on validation; leave test features and outcomes uninspected until final evaluation.",
+    "family_scope": "Family names describe coverage; this is a grouped binary split, not a family-disjoint benchmark."
+  },
+  "freeze": "Exclusive manifest and SHA-256 lock publication. Resume/acquisition is disabled after freeze. Membership/label/policy changes require a new version directory and new leakage audit.",
+  "scope": "Corpus acquisition, integrity/structure audit and split allocation only. No feature dataset, classifiers, score calibration or held-out evaluation."
+}

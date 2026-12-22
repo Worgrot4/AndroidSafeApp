@@ -1,0 +1,158 @@
+{
+  "acceptance": "ready_for_local_review",
+  "additional_apk_data_required": false,
+  "base_commit": "b541072",
+  "behavior": {
+    "absent_provider_retries": false,
+    "classification_unchanged_on_every_explanation_transition": true,
+    "late_results_discarded": true,
+    "owner_polling_enforces_expiry": true,
+    "provider_call": "separate spawn process; monotonic attempt deadline plus bounded cleanup",
+    "provider_response": "private temporary bounded file; parent validation and store regeneration before publication",
+    "public_response_omits_private_job_and_features": true,
+    "retryable": [
+      "timeout",
+      "provider_unavailable"
+    ],
+    "total_expiry": "terminal budget_exceeded; never reassign running claims"
+  },
+  "checks": {
+    "additional_concurrent_ml_while_provider_blocked": "passed",
+    "cross_platform": "not verified locally",
+    "focused_routing_and_inference_cases": 24,
+    "git_diff_check": "passed",
+    "private_artifact_guard": "passed",
+    "prompt_upgrade_and_malformed_budget_regressions": "passed",
+    "python_full_suite": {
+      "failed": 0,
+      "passed": 487,
+      "real_apktool_integration_enabled": true,
+      "seconds": 39.26,
+      "skipped": 3,
+      "warnings": "One existing Starlette/AnyIO deprecation warning"
+    },
+    "remote_ci": "not run",
+    "ruff": "passed"
+  },
+  "default_budget": {
+    "attempt_seconds": 15.0,
+    "attempts": 2,
+    "local_raw_response_byte_limit": 16384,
+    "requested_output_tokens": 512,
+    "retry_delay_seconds": 1.0,
+    "total_age_seconds": 60.0
+  },
+  "limits": [
+    "Trusted local adapter execution is not OS privilege isolation.",
+    "Local retry/idempotency keys do not guarantee remote deduplication, cancellation or provider billing limits.",
+    "A stale metadata recovery lock still needs operator review; available verdicts remain readable.",
+    "Checkpoint uses existing training samples for integration only, not detection performance evaluation."
+  ],
+  "live_provider_calls_made": 0,
+  "private_integration_checkpoint": {
+    "checkpoint_source_sha256": "6ee811e2cfc16dcc360c9f2a75cc3c5378dcd6e1bec4afc3fd5e72bb4db75dd7",
+    "files_sha256": {
+      "borderline_success.json": "f90d4f19d0834fcc154fecd41bca87522d4ccff1e19283aaa1105d3af72662de",
+      "confident.json": "6bb158f7aeb9640968edd14c40512d7e3d207c909adc40305721c99a26117c79",
+      "lock.json": "e1c3195947f5c3b2f15735f51881e8549c00d81d7f033d48bc841fde160ca711",
+      "provider_unavailable.json": "4cf5542d93883e7793488684d02cbdccbfa938b7d9a6d0f73387b0dca2818642",
+      "report.json": "b889af0fa296709d5f59d4f3e602d67946a1992804b02049f35b98ef6bdda88b"
+    },
+    "root": ".private/checkpoints/t25/20261125T222248802163Z",
+    "summary": {
+      "baseline_feature_files_opened": [
+        "audit.json",
+        "dataset.json",
+        "lock.json",
+        "train.csv"
+      ],
+      "cases": {
+        "borderline_success": {
+          "classification_unchanged": true,
+          "explanation_error": null,
+          "explanation_status": "completed",
+          "model": {
+            "artifact_sha256": "6e6db3014d1baaaaa53b3c01955248be4f2928f7a0c61a80c1cf3d6b015eedcb",
+            "name": "random_forest",
+            "version": "1.0.0"
+          },
+          "parser_vector_matches_t16": true,
+          "scan_status": "completed",
+          "terminal_not_reprocessed": true
+        },
+        "confident": {
+          "classification_unchanged": true,
+          "explanation_error": null,
+          "explanation_status": "not_requested",
+          "model": {
+            "artifact_sha256": "6e6db3014d1baaaaa53b3c01955248be4f2928f7a0c61a80c1cf3d6b015eedcb",
+            "name": "random_forest",
+            "version": "1.0.0"
+          },
+          "parser_vector_matches_t16": true,
+          "scan_status": "completed",
+          "terminal_not_reprocessed": true
+        },
+        "provider_unavailable": {
+          "classification_unchanged": true,
+          "explanation_error": {
+            "code": "provider_unavailable"
+          },
+          "explanation_status": "failed",
+          "model": {
+            "artifact_sha256": "6e6db3014d1baaaaa53b3c01955248be4f2928f7a0c61a80c1cf3d6b015eedcb",
+            "name": "random_forest",
+            "version": "1.0.0"
+          },
+          "parser_vector_matches_t16": true,
+          "scan_status": "completed",
+          "terminal_not_reprocessed": true
+        }
+      },
+      "frozen_identities_unchanged": true,
+      "live_provider_calls": 0,
+      "scope": "local_integration_training_samples_only_not_accuracy_evaluation"
+    }
+  },
+  "remaining": [
+    "Choose a live provider/model and implement a pickleable configuration adapter with bounded transport reads.",
+    "T19 distributed queue/process supervision and production isolation remain unimplemented here.",
+    "Select deployment model/threshold against operational costs; T23 F1 candidates are not automatically approved."
+  ],
+  "review_followup": {
+    "blocking_findings_resolved": 2,
+    "historical_verdicts_readable_after_prompt_changes": true,
+    "integration_attempts": "A concurrent-test checkpoint aborted at the ML-completion assertion without retaining its transient scan record; a sequential rerun passed all three cases. Cause of the aborted attempt is not established; no deployment load/reliability claim is made.",
+    "malformed_explanation_budget_preserves_valid_verdict": true,
+    "remaining_blocking_findings": 0
+  },
+  "routing": {
+    "binding": [
+      "model/artifact",
+      "feature schema",
+      "score kind",
+      "calibration version",
+      "threshold policy/version/value"
+    ],
+    "bounds": "inclusive; stored score units",
+    "model_selection": "explicit operator choice only",
+    "only_borderline_eligible": true,
+    "verdict_and_job_intent_published_atomically": true
+  },
+  "source_artifact_sha256": {
+    "docs/borderline-routing.md": "8470ceaa5c3b57241c61e5f7f7ddd24a34456f2f4f80c8097dd17027bb474314",
+    "src/androidsafe/explanation_jobs.py": "df2dc16603e01ccbde3a3821907b798db2147b1acd963eb4ed1f65747de29dee",
+    "src/androidsafe/explanation_worker.py": "17d440870ac7ad076be09d522f145babb180cb28b3a6e90ca0397098b52abe7c",
+    "src/androidsafe/explanations.py": "a5995898888338259730965fe4334e8af254741860324bf431a979b63702d3f7",
+    "src/androidsafe/inference.py": "6a2688da4a2177511fef32de01f7e64a93f1806ed38b60124987860bff233c75",
+    "src/androidsafe/scan_store.py": "11a3f794411c9782cdb5f5ab01f7d0bef9b64443fde55ac9db8e6841ed564c93",
+    "src/androidsafe/scan_worker.py": "83f50b2f9f3fd90502ac7168837695c278ef060f1df990d7cc259564ef5bb842",
+    "tests/test_explanation_jobs.py": "c1107af34363ae405f2cf461f436717fff38eb86e87a1782813c36739721ec19",
+    "tests/test_inference.py": "7cf34ffe4c512276382eba32b885f9fe83b7c6549c701db9858f9703c03d3cc1"
+  },
+  "status": "local_adapter_completed_and_verified",
+  "task": "T25",
+  "verified_at": "2026-11-25T22:09:59.476613+00:00",
+  "verified_on": "2026-11-25",
+  "working_tree_changes_not_committed": true
+}

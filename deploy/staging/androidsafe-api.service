@@ -1,0 +1,21 @@
+[Unit]
+Description=AndroidSafe private staging API
+After=network-online.target
+
+[Service]
+User=androidsafe
+Group=androidsafe
+WorkingDirectory=/srv/androidsafe
+EnvironmentFile=/run/androidsafe/service.env
+ExecStart=/opt/androidsafe/venv/bin/python -m androidsafe.api --workspace /srv/androidsafe --policy /etc/androidsafe/analysis-policy.toml
+Restart=on-failure
+RestartSec=5
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/androidsafe/.private
+
+[Install]
+WantedBy=multi-user.target

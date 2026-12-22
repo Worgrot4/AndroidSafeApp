@@ -1,0 +1,248 @@
+{
+  "fixture_scope": "Synthetic API snapshots only; no trained model, calibration, provider or detection performance is asserted.",
+  "examples": {
+    "queued": {
+      "api_version": "1.0.0",
+      "scan_id": "00000000-0000-4000-8000-000000000001",
+      "sample": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 1024
+      },
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:00Z",
+      "status": "queued",
+      "classification": null,
+      "error": null,
+      "explanation": {
+        "status": "not_requested",
+        "text": null,
+        "error": null
+      }
+    },
+    "analyzing": {
+      "api_version": "1.0.0",
+      "scan_id": "00000000-0000-4000-8000-000000000001",
+      "sample": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 1024
+      },
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:01Z",
+      "status": "analyzing",
+      "classification": null,
+      "error": null,
+      "explanation": {
+        "status": "not_requested",
+        "text": null,
+        "error": null
+      }
+    },
+    "completed_without_explanation": {
+      "api_version": "1.0.0",
+      "scan_id": "00000000-0000-4000-8000-000000000001",
+      "sample": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 1024
+      },
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:02Z",
+      "status": "completed",
+      "classification": {
+        "verdict": "malicious",
+        "score": {
+          "kind": "decision_score",
+          "value": 0.2,
+          "positive_label": "malicious",
+          "threshold": 0.0,
+          "threshold_policy_version": "1.0.0",
+          "calibration_version": null
+        },
+        "model": {
+          "name": "rbf_svm",
+          "version": "1.0.0",
+          "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "feature_schema": {
+          "schema_version": "1.0.0",
+          "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f"
+        }
+      },
+      "error": null,
+      "explanation": {
+        "status": "not_requested",
+        "text": null,
+        "error": null
+      }
+    },
+    "explanation_pending": {
+      "api_version": "1.0.0",
+      "scan_id": "00000000-0000-4000-8000-000000000001",
+      "sample": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 1024
+      },
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:03Z",
+      "status": "completed",
+      "classification": {
+        "verdict": "malicious",
+        "score": {
+          "kind": "decision_score",
+          "value": 0.2,
+          "positive_label": "malicious",
+          "threshold": 0.0,
+          "threshold_policy_version": "1.0.0",
+          "calibration_version": null
+        },
+        "model": {
+          "name": "rbf_svm",
+          "version": "1.0.0",
+          "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "feature_schema": {
+          "schema_version": "1.0.0",
+          "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f"
+        }
+      },
+      "error": null,
+      "explanation": {
+        "status": "pending",
+        "text": null,
+        "error": null
+      }
+    },
+    "explanation_completed": {
+      "api_version": "1.0.0",
+      "scan_id": "00000000-0000-4000-8000-000000000001",
+      "sample": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 1024
+      },
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:03Z",
+      "status": "completed",
+      "classification": {
+        "verdict": "malicious",
+        "score": {
+          "kind": "decision_score",
+          "value": 0.2,
+          "positive_label": "malicious",
+          "threshold": 0.0,
+          "threshold_policy_version": "1.0.0",
+          "calibration_version": null
+        },
+        "model": {
+          "name": "rbf_svm",
+          "version": "1.0.0",
+          "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "feature_schema": {
+          "schema_version": "1.0.0",
+          "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f"
+        }
+      },
+      "error": null,
+      "explanation": {
+        "status": "completed",
+        "text": "Synthetic explanation fixture; not a real scan.",
+        "error": null
+      }
+    },
+    "explanation_failed": {
+      "api_version": "1.0.0",
+      "scan_id": "00000000-0000-4000-8000-000000000001",
+      "sample": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 1024
+      },
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:03Z",
+      "status": "completed",
+      "classification": {
+        "verdict": "malicious",
+        "score": {
+          "kind": "decision_score",
+          "value": 0.2,
+          "positive_label": "malicious",
+          "threshold": 0.0,
+          "threshold_policy_version": "1.0.0",
+          "calibration_version": null
+        },
+        "model": {
+          "name": "rbf_svm",
+          "version": "1.0.0",
+          "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "feature_schema": {
+          "schema_version": "1.0.0",
+          "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f"
+        }
+      },
+      "error": null,
+      "explanation": {
+        "status": "failed",
+        "text": null,
+        "error": {
+          "code": "provider_unavailable"
+        }
+      }
+    },
+    "calibrated_benign": {
+      "api_version": "1.0.0",
+      "scan_id": "00000000-0000-4000-8000-000000000001",
+      "sample": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 1024
+      },
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:02Z",
+      "status": "completed",
+      "classification": {
+        "verdict": "benign",
+        "score": {
+          "kind": "calibrated_probability",
+          "value": 0.1,
+          "positive_label": "malicious",
+          "threshold": 0.5,
+          "threshold_policy_version": "1.0.0",
+          "calibration_version": "1.0.0"
+        },
+        "model": {
+          "name": "logistic_regression",
+          "version": "1.0.0",
+          "artifact_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "feature_schema": {
+          "schema_version": "1.0.0",
+          "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f"
+        }
+      },
+      "error": null,
+      "explanation": {
+        "status": "not_requested",
+        "text": null,
+        "error": null
+      }
+    },
+    "scan_failed": {
+      "api_version": "1.0.0",
+      "scan_id": "00000000-0000-4000-8000-000000000001",
+      "sample": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 1024
+      },
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:02Z",
+      "status": "failed",
+      "classification": null,
+      "error": {
+        "code": "parse_failed"
+      },
+      "explanation": {
+        "status": "not_requested",
+        "text": null,
+        "error": null
+      }
+    }
+  }
+}

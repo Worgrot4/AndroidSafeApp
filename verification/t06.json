@@ -1,0 +1,62 @@
+{
+  "task": "T06",
+  "verified_on": "2026-11-09",
+  "purpose": "Small labeled parser-pilot provenance/integrity validation and a future split policy, not corpus expansion or allocation",
+  "policy": {
+    "version": "1.0.0",
+    "path": "src/androidsafe/contracts/pilot-policy-1.0.0.json",
+    "sha256": "533c0617c0e94737237738d0a8c374bbb7fe4d09a6095b229b70b064a479cdd9"
+  },
+  "pilot": {
+    "records_verified": 11,
+    "labels": {
+      "benign": 6,
+      "malicious": 5
+    },
+    "label_kind": "weak_vt_proxy",
+    "content_hash_and_size_checks": "passed for every source APK",
+    "source_snapshot_and_scan_date_checks": "passed for every record",
+    "archive_checks": "passed; ZIP structure only, not Android bytecode validity",
+    "exact_duplicates": 0,
+    "conflicting_labels": 0,
+    "repeated_packages": 0,
+    "related_groups": 11,
+    "scan_age_days": {
+      "oldest": 5193,
+      "newest": 1933
+    }
+  },
+  "split": {
+    "allocated": false,
+    "targets": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "seed": 42,
+    "group_rule": "Transitive links by content hash, package and explicit related group; never split a group",
+    "pilot_and_related_groups_allowed_in_final_test": false,
+    "lock_stage": "T15 expanded-corpus audit and manifest freeze"
+  },
+  "checks": {
+    "pytest_passed": 219,
+    "pytest_skipped": 3,
+    "pytest_failed": 0,
+    "ruff": "passed",
+    "private_artifact_guard": "passed",
+    "git_diff_check": "passed",
+    "remote_ci": "not observed",
+    "scope": "T06 commit snapshot"
+  },
+  "private_evidence": {
+    "path": ".private/pilot/t06-audit.json",
+    "sha256": "e1b0fe83bdce56b2197d08229e4122c40ed67113344bfe3752e671bb5891ccf1",
+    "input_inventory_sha256": "b392d583640795b09ae919448289a753c93a15cc99366725781c7a220d5a7aaf"
+  },
+  "limitations": [
+    "Labels are historical VT-count proxies, not verified benign/malware ground truth.",
+    "Observed scans are old; their age is reported rather than silently treated as current.",
+    "The small convenience pilot is not a representative corpus or an evaluation set.",
+    "Signing, repackaging, near-duplicates and malware-family coverage require further audit in T15."
+  ]
+}

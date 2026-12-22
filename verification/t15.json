@@ -1,0 +1,224 @@
+{
+  "checks": {
+    "dependency_check": "passed",
+    "git_diff_check": "passed",
+    "locked_manifest_and_all_sample_bytes": "verified",
+    "private_artifact_guard": "passed",
+    "pytest_failed": 0,
+    "pytest_passed": 304,
+    "pytest_skipped": 3,
+    "remote_ci": "not observed",
+    "ruff": "passed"
+  },
+  "class_shortfall_fill": {
+    "explicitly_used": true,
+    "reason": "The small-APK malicious candidate pool exhausted after structural rejections; 76 additional benign samples filled the total target without changing labels."
+  },
+  "corpus_version": "1.0.0",
+  "family_annotation_source": {
+    "annotations": 18331,
+    "conflicting_hashes_excluded": 0,
+    "non_sha256_rows_ignored": 7753,
+    "sha256": "2e20fa9dcc0eefb9df148fb74e4e6461281ff5290d6cb95fb9ed5e69322cc2ad",
+    "url": "https://raw.githubusercontent.com/Trustworthy-Software/Reproduction-of-Android-Malware-detection-approaches/9d4df09bedff63a78db2d2f48a24eeb95f45c531/dataset/revealdroid/all_labels_malware.txt"
+  },
+  "implementation_source_files": [
+    "src/androidsafe/_corpus_worker.py",
+    "src/androidsafe/contracts/corpus-policy-1.0.0.json",
+    "src/androidsafe/corpus.py",
+    "src/androidsafe/corpus_sources.py"
+  ],
+  "implementation_source_sha256": "42487198cc79e181ad3eba70dba239c2c9dcf134296011a014c16b311ac54d14",
+  "limitations": [
+    "VT-count labels are historical weak proxies, not independently verified benign/malware ground truth.",
+    "Published family names are source annotations; alias normalization and independent manual family verification were not performed.",
+    "Only 553 of 4924 malicious samples have family annotations; the rest remain unknown.",
+    "The bounded metadata prefix, small size cap and family/small-file prioritization limit representativeness.",
+    "Grouping covers hash, package, exact primary DEX and explicit relations; signing/semantic near-duplicate checks are not claimed.",
+    "This is a grouped binary split, not a family-disjoint or temporal benchmark.",
+    "Admission validates integrity, ZIP/manifest structure and DEX headers, not full Android bytecode validity or installability. T16 must audit extraction failures.",
+    "Corpus files are private persistent research artifacts; no APKs, credentials or specimen hash lists are committed.",
+    "T05 restricted-environment work is deferred to its separate task; local subprocesses retain the account OS privileges."
+  ],
+  "manifest_sha256": "665f76831c79ba31966cc3d2e138ec6aec7e1e7d38f1a30717a35ce750bf59cd",
+  "policy_sha256": "1c74e0e9dd3cddc38205a192523b71c25c736de180ffbdb780967af93b7c2c65",
+  "private_evidence": {
+    "acquisition-summary.json": {
+      "path": ".private/corpus/v1/acquisition-summary.json",
+      "sha256": "3c0660af5f8f50c5fbb1b60b8e58f33961aa12dc8535500941159f804111ab52"
+    },
+    "acquisition.jsonl": {
+      "path": ".private/corpus/v1/acquisition.jsonl",
+      "sha256": "1bf3a6c8533ae249bc5eadda2fbc8597cf9af9aaecdeed421548fe5948029a1b"
+    },
+    "lock.json": {
+      "path": ".private/corpus/v1/lock.json",
+      "sha256": "ececd4e050665adb1f338cb193a59a37cbed09441404b31cf2d0a68a92495072"
+    },
+    "manifest.json": {
+      "path": ".private/corpus/v1/manifest.json",
+      "sha256": "665f76831c79ba31966cc3d2e138ec6aec7e1e7d38f1a30717a35ce750bf59cd"
+    },
+    "selection.json": {
+      "path": ".private/corpus/v1/selection.json",
+      "sha256": "a1a265e48eff1c3d754bdbd590de63f5443dfa6e7abc099c4fcce1c16c91f85f"
+    }
+  },
+  "purpose": "Corpus acquisition, provenance and duplicate/relatedness audit, and locked grouped split; no feature dataset or classifier evaluation",
+  "selection": {
+    "bias": "SHA-sorted prefix; family annotations then smaller APKs prioritized",
+    "max_apk_bytes": 524288,
+    "metadata_compressed_bytes": 268435456,
+    "metadata_rows_read": 2109295,
+    "stop_reason": "metadata_compressed_limit",
+    "target": 10000
+  },
+  "source": {
+    "etag": "\"6af29cb2-d2f6b4d8\"",
+    "last_modified": "Tue, 10 Nov 2026 04:25:22 GMT",
+    "retrieved_at": "2026-11-10T20:56:10.217333+00:00",
+    "url": "https://androzoo.uni.lu/static/lists/latest.csv.gz"
+  },
+  "split_seed": 42,
+  "summary": {
+    "accepted": 10000,
+    "achieved_fractions": {
+      "test": 0.1,
+      "train": 0.8,
+      "validation": 0.1
+    },
+    "benign_family_not_applicable_count": 5076,
+    "cross_partition_relatedness_conflicts": 0,
+    "duplicate_candidate_hashes_collapsed": 0,
+    "duplicate_journal_entries_collapsed": 0,
+    "exact_sample_duplicates": 0,
+    "family_counts": {
+      "adrd": 1,
+      "adwo": 4,
+      "airpush": 5,
+      "androrat": 1,
+      "andup": 1,
+      "antares": 1,
+      "anydown": 1,
+      "appoffer": 1,
+      "appsgeyser": 1,
+      "basebridge": 7,
+      "bgserv": 2,
+      "boxer": 13,
+      "cellspy": 1,
+      "dougalek": 1,
+      "dowgin": 3,
+      "droidap": 1,
+      "droiddreamlight": 4,
+      "droidkungfu": 20,
+      "erop": 3,
+      "fakeflash": 3,
+      "fakeins": 1,
+      "fakeinst": 171,
+      "fakelogo": 6,
+      "fakenotify": 5,
+      "faketimer": 1,
+      "fakevoice": 1,
+      "farmap": 2,
+      "fauxcopy": 1,
+      "fobus": 2,
+      "focobers": 1,
+      "frupi": 1,
+      "fujacks": 1,
+      "gambler": 1,
+      "gappusin": 19,
+      "gedma": 1,
+      "geinimi": 1,
+      "ginmaster": 13,
+      "golddream": 1,
+      "gonesixty": 2,
+      "hamob": 3,
+      "iconosys": 2,
+      "imlog": 3,
+      "jedan": 1,
+      "jifake": 5,
+      "kidlogger": 1,
+      "kmin": 3,
+      "ksapp": 1,
+      "kuguo": 16,
+      "lotoor": 4,
+      "minimob": 1,
+      "mobistealth": 1,
+      "mogap": 3,
+      "mseg": 6,
+      "nickyspy": 2,
+      "nyleaker": 1,
+      "opfake": 76,
+      "perkel": 2,
+      "pjapps": 2,
+      "plankton": 8,
+      "raden": 1,
+      "remoph": 1,
+      "rufraud": 1,
+      "sakezon": 1,
+      "signalbooster": 1,
+      "smforw": 3,
+      "smsagent": 29,
+      "smskey": 1,
+      "smsreg": 4,
+      "smsspy": 5,
+      "smsstealer": 3,
+      "spitmo": 3,
+      "spybubble": 1,
+      "spyhasb": 4,
+      "spyphone": 1,
+      "stesec": 1,
+      "stiniter": 1,
+      "sumzand": 1,
+      "uapush": 1,
+      "utchi": 13,
+      "vidro": 1,
+      "vietsms": 5,
+      "wifikill": 1,
+      "winge": 1,
+      "wkload": 3,
+      "wooboo": 9,
+      "youmi": 5,
+      "yzhc": 1,
+      "zdtad": 2,
+      "zitmo": 3
+    },
+    "four_families_met": true,
+    "inspected_pilot_related_training_samples": 7,
+    "known_family_count": 89,
+    "labels": {
+      "benign": 5076,
+      "malicious": 4924
+    },
+    "newest_vt_scan_date": "2026-10-18",
+    "oldest_vt_scan_date": "2011-08-20",
+    "partition_labels": {
+      "test": {
+        "benign": 508,
+        "malicious": 492
+      },
+      "train": {
+        "benign": 4060,
+        "malicious": 3940
+      },
+      "validation": {
+        "benign": 508,
+        "malicious": 492
+      }
+    },
+    "rejected_attempts": {
+      "archive_rejected": 249,
+      "dex_header": 116,
+      "manifest_rejected": 462
+    },
+    "related_groups": 8827,
+    "repeated_packages": 1082,
+    "repeated_primary_dex": 633,
+    "requested_target": 10000,
+    "retained_apk_bytes": 2534313934,
+    "target_met": true,
+    "unknown_malicious_family_count": 4371
+  },
+  "task": "T15",
+  "verified_on": "2026-11-11"
+}

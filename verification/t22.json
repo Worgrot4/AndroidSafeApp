@@ -1,0 +1,1461 @@
+{
+  "acceptance": "ready_for_review",
+  "actual_run_read_guard": {
+    "blocked_attempts": 0,
+    "feature_csvs_opened": [
+      "train.csv",
+      "validation.csv"
+    ],
+    "feature_dataset_files_opened": [
+      "audit.json",
+      "dataset.json",
+      "lock.json",
+      "train.csv",
+      "validation.csv"
+    ],
+    "run_wall_seconds": 308.39134512498276,
+    "test_and_per_sample_feature_guard": "passed"
+  },
+  "base_commit": "3751422ca9b90c4fa267c63ef9a88255fa37bf43",
+  "checks": {
+    "candidate_checksums": "passed",
+    "cross_platform": "not verified locally",
+    "fold_training_scaler_statistics": "passed",
+    "git_diff_check": "passed",
+    "pip_check": "passed",
+    "private_artifact_guard": "passed",
+    "process_isolated_warning_capture_regression": "passed",
+    "python_full_suite": {
+      "failed": 0,
+      "passed": 425,
+      "real_apktool_integration_enabled": true,
+      "seconds": 37.42,
+      "skipped": 3,
+      "skips": "Windows-specific DACL/junction cases",
+      "warnings": "One existing Starlette/AnyIO deprecation warning"
+    },
+    "remote_ci": "not run",
+    "ruff": "passed",
+    "saved_model_predictions_and_scores_replay": "passed",
+    "sealed_artifacts": "passed"
+  },
+  "deployment_model_selected": false,
+  "development_attempt": "Incomplete threaded prototype preserved separately; no cached candidates reused in verified process run.",
+  "distinct_cv_worker_processes": 2,
+  "leakage_audit": {
+    "constant_training_features": [],
+    "feature_collision_interpretation": "Identical coarse feature vectors are not proof of related APKs or identity leakage; labels can conflict.",
+    "high_training_correlations_abs_r_at_least_0_95": [],
+    "metadata_predictors_included": false,
+    "predictors": [
+      "permission_read_sms",
+      "permission_send_sms",
+      "permission_receive_sms",
+      "permission_read_contacts",
+      "permission_write_contacts",
+      "permission_read_call_log",
+      "permission_write_call_log",
+      "permission_call_phone",
+      "permission_record_audio",
+      "permission_camera",
+      "permission_access_fine_location",
+      "permission_access_coarse_location",
+      "permission_read_phone_state",
+      "permission_internet",
+      "permission_access_network_state",
+      "permission_write_external_storage",
+      "permission_read_external_storage",
+      "permission_request_install_packages",
+      "permission_system_alert_window",
+      "permission_receive_boot_completed",
+      "api_reflection_count",
+      "api_dynamic_loading_count",
+      "api_crypto_count",
+      "api_native_call_count",
+      "obfuscated_string_count",
+      "manifest_activity_count",
+      "manifest_service_count",
+      "manifest_receiver_count",
+      "manifest_provider_count",
+      "has_native_library"
+    ],
+    "recorded_identity_cross_partition_overlaps": {
+      "explicit_related_group": {
+        "train_test": 0,
+        "train_validation": 0,
+        "validation_test": 0
+      },
+      "group_id": {
+        "train_test": 0,
+        "train_validation": 0,
+        "validation_test": 0
+      },
+      "package_name": {
+        "train_test": 0,
+        "train_validation": 0,
+        "validation_test": 0
+      },
+      "primary_dex_sha256": {
+        "train_test": 0,
+        "train_validation": 0,
+        "validation_test": 0
+      },
+      "sha256": {
+        "train_test": 0,
+        "train_validation": 0,
+        "validation_test": 0
+      }
+    },
+    "scope": "Recorded corpus identities and deterministic feature collisions only; no signing/semantic near-duplicate audit or family-disjoint claim.",
+    "shared_profiles_with_conflicting_weak_labels": 31,
+    "shared_train_validation_feature_profiles": 243,
+    "test_features_read": false,
+    "training_profiles_with_conflicting_weak_labels": 39,
+    "training_unique_feature_profiles": 4471,
+    "validation_rows_with_novel_profile": 506,
+    "validation_rows_with_training_seen_profile": 487
+  },
+  "limits": [
+    "Validation is a development set; no final test claim.",
+    "Importance is diagnostic; no feature removal or additional search.",
+    "Historical weak labels, corpus bias and extraction failures remain.",
+    "Recorded identity checks do not prove absence of all near-duplicates.",
+    "Feature-profile collisions and conflicting weak labels remain; recorded identities do not establish semantic or family separation.",
+    "No calibration, threshold tuning or inference deployment; unchanged test features reserved for later final evaluation."
+  ],
+  "models": {
+    "gaussian_nb": {
+      "baseline_cv": {
+        "mean": {
+          "accuracy": 0.7605115227300117,
+          "f1": 0.7057951243418037,
+          "false_positive_rate": 0.07102342786683108,
+          "precision": 0.8890723566843851,
+          "recall": 0.5858805891172061,
+          "roc_auc": 0.9117243222718645
+        },
+        "std": {
+          "accuracy": 0.0072242160712577405,
+          "f1": 0.014470803736640983,
+          "false_positive_rate": 0.012804690491489194,
+          "precision": 0.014224182964944593,
+          "recall": 0.024819104017870998,
+          "roc_auc": 0.0037520707293266127
+        }
+      },
+      "candidate_count": 20,
+      "candidate_failures": 0,
+      "feature_importance": [
+        {
+          "feature": "obfuscated_string_count",
+          "mean_f1_decrease": 0.0398819799649036,
+          "std_f1_decrease": 0.00852116713339554
+        },
+        {
+          "feature": "permission_internet",
+          "mean_f1_decrease": 0.03319829005732054,
+          "std_f1_decrease": 0.0068671135479987785
+        },
+        {
+          "feature": "permission_system_alert_window",
+          "mean_f1_decrease": 0.028356409153631856,
+          "std_f1_decrease": 0.008624602090247301
+        },
+        {
+          "feature": "permission_read_phone_state",
+          "mean_f1_decrease": 0.021535371793773916,
+          "std_f1_decrease": 0.004265490388741598
+        },
+        {
+          "feature": "manifest_activity_count",
+          "mean_f1_decrease": 0.0021387862382002522,
+          "std_f1_decrease": 0.0014581852619604439
+        },
+        {
+          "feature": "permission_read_sms",
+          "mean_f1_decrease": 0.001757458089270958,
+          "std_f1_decrease": 0.006735786246730397
+        },
+        {
+          "feature": "permission_access_network_state",
+          "mean_f1_decrease": 0.001043751745304722,
+          "std_f1_decrease": 0.002852720149116806
+        },
+        {
+          "feature": "permission_receive_boot_completed",
+          "mean_f1_decrease": 0.0005698395959494839,
+          "std_f1_decrease": 0.004370003760675957
+        },
+        {
+          "feature": "permission_camera",
+          "mean_f1_decrease": 0.0,
+          "std_f1_decrease": 0.0
+        },
+        {
+          "feature": "permission_request_install_packages",
+          "mean_f1_decrease": 0.0,
+          "std_f1_decrease": 0.0
+        },
+        {
+          "feature": "permission_write_external_storage",
+          "mean_f1_decrease": -0.0009557485552311729,
+          "std_f1_decrease": 0.004253942312110938
+        },
+        {
+          "feature": "permission_write_call_log",
+          "mean_f1_decrease": -0.0014626138230492193,
+          "std_f1_decrease": 0.0021095311176837057
+        },
+        {
+          "feature": "permission_read_call_log",
+          "mean_f1_decrease": -0.002523852039242469,
+          "std_f1_decrease": 0.005723430965977716
+        },
+        {
+          "feature": "manifest_provider_count",
+          "mean_f1_decrease": -0.00263020577067844,
+          "std_f1_decrease": 0.0019367718752878215
+        },
+        {
+          "feature": "has_native_library",
+          "mean_f1_decrease": -0.0029730354578296316,
+          "std_f1_decrease": 0.0037987884374280157
+        },
+        {
+          "feature": "api_native_call_count",
+          "mean_f1_decrease": -0.0033345432028902278,
+          "std_f1_decrease": 0.002944792417506638
+        },
+        {
+          "feature": "api_crypto_count",
+          "mean_f1_decrease": -0.0038978360906947395,
+          "std_f1_decrease": 0.003759011486675523
+        },
+        {
+          "feature": "api_dynamic_loading_count",
+          "mean_f1_decrease": -0.004070413022941944,
+          "std_f1_decrease": 0.0022684322885148447
+        },
+        {
+          "feature": "permission_write_contacts",
+          "mean_f1_decrease": -0.0070188643917219575,
+          "std_f1_decrease": 0.003708366759690637
+        },
+        {
+          "feature": "permission_record_audio",
+          "mean_f1_decrease": -0.007365510628355621,
+          "std_f1_decrease": 0.002057616385028249
+        },
+        {
+          "feature": "permission_receive_sms",
+          "mean_f1_decrease": -0.009036916629930603,
+          "std_f1_decrease": 0.005379657724410805
+        },
+        {
+          "feature": "api_reflection_count",
+          "mean_f1_decrease": -0.00907724042540462,
+          "std_f1_decrease": 0.004131495980610287
+        },
+        {
+          "feature": "permission_read_external_storage",
+          "mean_f1_decrease": -0.010130936618331055,
+          "std_f1_decrease": 0.005268130197518653
+        },
+        {
+          "feature": "permission_access_fine_location",
+          "mean_f1_decrease": -0.011456475835579915,
+          "std_f1_decrease": 0.0045886453630427865
+        },
+        {
+          "feature": "manifest_service_count",
+          "mean_f1_decrease": -0.01152488008775453,
+          "std_f1_decrease": 0.005323246088076191
+        },
+        {
+          "feature": "permission_read_contacts",
+          "mean_f1_decrease": -0.013796634359457549,
+          "std_f1_decrease": 0.0048329972670798915
+        },
+        {
+          "feature": "permission_call_phone",
+          "mean_f1_decrease": -0.01393384676864039,
+          "std_f1_decrease": 0.00406064268719829
+        },
+        {
+          "feature": "manifest_receiver_count",
+          "mean_f1_decrease": -0.014320105614977319,
+          "std_f1_decrease": 0.006708441201521491
+        },
+        {
+          "feature": "permission_access_coarse_location",
+          "mean_f1_decrease": -0.015144828400710252,
+          "std_f1_decrease": 0.0064646472909532056
+        },
+        {
+          "feature": "permission_send_sms",
+          "mean_f1_decrease": -0.025159369276623166,
+          "std_f1_decrease": 0.006662369494466292
+        }
+      ],
+      "refit_audit": {
+        "scaled": false,
+        "scaler_fit_rows": null,
+        "training_only_scaler_passed": true,
+        "warnings": []
+      },
+      "reload_prediction_and_score_match": true,
+      "retained_baseline_settings": false,
+      "selected_cv": {
+        "mean": {
+          "accuracy": 0.7757007012328876,
+          "f1": 0.7339946799220185,
+          "false_positive_rate": 0.08508014796547472,
+          "precision": 0.8781450843551445,
+          "recall": 0.6313911671615173,
+          "roc_auc": 0.9138938158879265
+        },
+        "parameters": {
+          "classifier__var_smoothing": 1e-07,
+          "scaler": "passthrough"
+        },
+        "std": {
+          "accuracy": 0.008258463160179391,
+          "f1": 0.01563800551739514,
+          "false_positive_rate": 0.013840902787079933,
+          "precision": 0.01344730322733625,
+          "recall": 0.028440269520574615,
+          "roc_auc": 0.0031761656447526344
+        }
+      },
+      "selected_index": 10,
+      "selected_parameters": {
+        "classifier__var_smoothing": 1e-07,
+        "scaler": "passthrough"
+      },
+      "status": "succeeded",
+      "t17_validation": {
+        "accuracy": 0.7109768378650554,
+        "confusion_matrix": {
+          "fn": 248,
+          "fp": 39,
+          "tn": 468,
+          "tp": 238
+        },
+        "f1": 0.6238532110091743,
+        "false_positive_rate": 0.07692307692307693,
+        "precision": 0.8592057761732852,
+        "recall": 0.4897119341563786,
+        "roc_auc": 0.8529110965008401
+      },
+      "validation": {
+        "feature_profile_subgroups": {
+          "novel_profile": {
+            "metrics": {
+              "accuracy": 0.7608695652173914,
+              "confusion_matrix": {
+                "fn": 86,
+                "fp": 35,
+                "tn": 220,
+                "tp": 165
+              },
+              "f1": 0.7317073170731707,
+              "false_positive_rate": 0.13725490196078433,
+              "precision": 0.825,
+              "recall": 0.6573705179282868,
+              "roc_auc": 0.8763455980001562
+            },
+            "rows": 506
+          },
+          "training_seen_profile": {
+            "metrics": {
+              "accuracy": 0.6694045174537988,
+              "confusion_matrix": {
+                "fn": 152,
+                "fp": 9,
+                "tn": 243,
+                "tp": 83
+              },
+              "f1": 0.5076452599388379,
+              "false_positive_rate": 0.03571428571428571,
+              "precision": 0.9021739130434783,
+              "recall": 0.35319148936170214,
+              "roc_auc": 0.8602583586626139
+            },
+            "rows": 487
+          }
+        },
+        "metrics": {
+          "accuracy": 0.716012084592145,
+          "confusion_matrix": {
+            "fn": 238,
+            "fp": 44,
+            "tn": 463,
+            "tp": 248
+          },
+          "f1": 0.6375321336760925,
+          "false_positive_rate": 0.08678500986193294,
+          "precision": 0.8493150684931506,
+          "recall": 0.5102880658436214,
+          "roc_auc": 0.8560381003400945
+        },
+        "score_kind": "uncalibrated_positive_class_probability"
+      },
+      "validation_delta_from_t17": {
+        "accuracy": 0.0050352467270896595,
+        "f1": 0.01367892266691817,
+        "false_positive_rate": 0.00986193293885601,
+        "precision": -0.009890707680134558,
+        "recall": 0.020576131687242816,
+        "roc_auc": 0.003127003839254461
+      }
+    },
+    "logistic_regression": {
+      "baseline_cv": {
+        "mean": {
+          "accuracy": 0.886405234317958,
+          "f1": 0.884818735682645,
+          "false_positive_rate": 0.11541307028360048,
+          "precision": 0.8817897733485636,
+          "recall": 0.8882852691301408,
+          "roc_auc": 0.9483915281868104
+        },
+        "std": {
+          "accuracy": 0.007722438479692627,
+          "f1": 0.007151718828741228,
+          "false_positive_rate": 0.020149640656784706,
+          "precision": 0.016939533307395845,
+          "recall": 0.01344965063540584,
+          "roc_auc": 0.003065299336624866
+        }
+      },
+      "candidate_count": 12,
+      "candidate_failures": 0,
+      "feature_importance": [
+        {
+          "feature": "permission_read_phone_state",
+          "mean_f1_decrease": 0.11628794164785364,
+          "std_f1_decrease": 0.010559841729383705
+        },
+        {
+          "feature": "permission_send_sms",
+          "mean_f1_decrease": 0.05544584902810888,
+          "std_f1_decrease": 0.004815123525120179
+        },
+        {
+          "feature": "permission_call_phone",
+          "mean_f1_decrease": 0.014927725099110556,
+          "std_f1_decrease": 0.004761038734682944
+        },
+        {
+          "feature": "permission_read_sms",
+          "mean_f1_decrease": 0.008975248978688444,
+          "std_f1_decrease": 0.0036175013966966243
+        },
+        {
+          "feature": "permission_read_contacts",
+          "mean_f1_decrease": 0.0075331892599564965,
+          "std_f1_decrease": 0.0034203636945572312
+        },
+        {
+          "feature": "obfuscated_string_count",
+          "mean_f1_decrease": 0.005711701776719547,
+          "std_f1_decrease": 0.003098010384636151
+        },
+        {
+          "feature": "api_dynamic_loading_count",
+          "mean_f1_decrease": 0.004791247429902334,
+          "std_f1_decrease": 0.0022149789248609966
+        },
+        {
+          "feature": "permission_write_external_storage",
+          "mean_f1_decrease": 0.0013713599408342269,
+          "std_f1_decrease": 0.005115083123377034
+        },
+        {
+          "feature": "permission_camera",
+          "mean_f1_decrease": 0.0013024209161452195,
+          "std_f1_decrease": 0.0014277558702391236
+        },
+        {
+          "feature": "permission_access_coarse_location",
+          "mean_f1_decrease": 0.001225106871977344,
+          "std_f1_decrease": 0.0016616368087970397
+        },
+        {
+          "feature": "manifest_service_count",
+          "mean_f1_decrease": 0.0007813373810616198,
+          "std_f1_decrease": 0.0009714541172342686
+        },
+        {
+          "feature": "permission_request_install_packages",
+          "mean_f1_decrease": 0.0,
+          "std_f1_decrease": 0.0
+        },
+        {
+          "feature": "api_crypto_count",
+          "mean_f1_decrease": 0.0,
+          "std_f1_decrease": 0.0
+        },
+        {
+          "feature": "api_native_call_count",
+          "mean_f1_decrease": -3.259430581941114e-05,
+          "std_f1_decrease": 0.0004767205492022711
+        },
+        {
+          "feature": "permission_write_contacts",
+          "mean_f1_decrease": -8.948846158147727e-05,
+          "std_f1_decrease": 0.00026846538474443186
+        },
+        {
+          "feature": "permission_access_fine_location",
+          "mean_f1_decrease": -9.676632343000869e-05,
+          "std_f1_decrease": 0.0008251143575797402
+        },
+        {
+          "feature": "has_native_library",
+          "mean_f1_decrease": -0.00015448807963724942,
+          "std_f1_decrease": 0.0005941710401972671
+        },
+        {
+          "feature": "manifest_provider_count",
+          "mean_f1_decrease": -0.00022709390660956562,
+          "std_f1_decrease": 0.0012914668015930983
+        },
+        {
+          "feature": "manifest_activity_count",
+          "mean_f1_decrease": -0.00029317633358528773,
+          "std_f1_decrease": 0.0017257249181312794
+        },
+        {
+          "feature": "permission_system_alert_window",
+          "mean_f1_decrease": -0.00033201799064653815,
+          "std_f1_decrease": 0.0035865435594792518
+        },
+        {
+          "feature": "permission_write_call_log",
+          "mean_f1_decrease": -0.0004072558438093621,
+          "std_f1_decrease": 0.0014859863409149678
+        },
+        {
+          "feature": "permission_read_call_log",
+          "mean_f1_decrease": -0.0005517358804081774,
+          "std_f1_decrease": 0.0013886413131453772
+        },
+        {
+          "feature": "permission_record_audio",
+          "mean_f1_decrease": -0.0008456317068580965,
+          "std_f1_decrease": 0.000924379661372864
+        },
+        {
+          "feature": "manifest_receiver_count",
+          "mean_f1_decrease": -0.000899314157366049,
+          "std_f1_decrease": 0.002777825439467875
+        },
+        {
+          "feature": "permission_access_network_state",
+          "mean_f1_decrease": -0.0013154122896763987,
+          "std_f1_decrease": 0.002868233310197886
+        },
+        {
+          "feature": "api_reflection_count",
+          "mean_f1_decrease": -0.0013515534195770562,
+          "std_f1_decrease": 0.0017933464828303945
+        },
+        {
+          "feature": "permission_read_external_storage",
+          "mean_f1_decrease": -0.0014513528884540715,
+          "std_f1_decrease": 0.0016108928398664562
+        },
+        {
+          "feature": "permission_receive_sms",
+          "mean_f1_decrease": -0.0031130340038939552,
+          "std_f1_decrease": 0.001412402412939984
+        },
+        {
+          "feature": "permission_receive_boot_completed",
+          "mean_f1_decrease": -0.010356959552626133,
+          "std_f1_decrease": 0.004745459448309519
+        },
+        {
+          "feature": "permission_internet",
+          "mean_f1_decrease": -0.017733938094258706,
+          "std_f1_decrease": 0.004871660915894333
+        }
+      ],
+      "refit_audit": {
+        "scaled": true,
+        "scaler_fit_rows": 7967,
+        "training_only_scaler_passed": true,
+        "warnings": []
+      },
+      "reload_prediction_and_score_match": true,
+      "retained_baseline_settings": false,
+      "selected_cv": {
+        "mean": {
+          "accuracy": 0.8867817246249079,
+          "f1": 0.8852128249551123,
+          "false_positive_rate": 0.11516646115906289,
+          "precision": 0.8820491088060193,
+          "recall": 0.8887964514474789,
+          "roc_auc": 0.9484832692653296
+        },
+        "parameters": {
+          "classifier__C": 10.0,
+          "classifier__class_weight": null
+        },
+        "std": {
+          "accuracy": 0.007840705987545002,
+          "f1": 0.0073340135803196295,
+          "false_positive_rate": 0.01973797563873119,
+          "precision": 0.016657354285092286,
+          "recall": 0.013362471622631865,
+          "roc_auc": 0.0030018034132500136
+        }
+      },
+      "selected_index": 8,
+      "selected_parameters": {
+        "classifier__C": 10.0,
+        "classifier__class_weight": null
+      },
+      "status": "succeeded",
+      "t17_validation": {
+        "accuracy": 0.8539778449144008,
+        "confusion_matrix": {
+          "fn": 86,
+          "fp": 59,
+          "tn": 448,
+          "tp": 400
+        },
+        "f1": 0.8465608465608465,
+        "false_positive_rate": 0.11637080867850098,
+        "precision": 0.8714596949891068,
+        "recall": 0.823045267489712,
+        "roc_auc": 0.9400431002995104
+      },
+      "validation": {
+        "feature_profile_subgroups": {
+          "novel_profile": {
+            "metrics": {
+              "accuracy": 0.8754940711462451,
+              "confusion_matrix": {
+                "fn": 17,
+                "fp": 46,
+                "tn": 209,
+                "tp": 234
+              },
+              "f1": 0.8813559322033898,
+              "false_positive_rate": 0.1803921568627451,
+              "precision": 0.8357142857142857,
+              "recall": 0.9322709163346613,
+              "roc_auc": 0.9467854073900477
+            },
+            "rows": 506
+          },
+          "training_seen_profile": {
+            "metrics": {
+              "accuracy": 0.8295687885010267,
+              "confusion_matrix": {
+                "fn": 69,
+                "fp": 14,
+                "tn": 238,
+                "tp": 166
+              },
+              "f1": 0.8,
+              "false_positive_rate": 0.05555555555555555,
+              "precision": 0.9222222222222223,
+              "recall": 0.7063829787234043,
+              "roc_auc": 0.9500084430935495
+            },
+            "rows": 487
+          }
+        },
+        "metrics": {
+          "accuracy": 0.8529707955689829,
+          "confusion_matrix": {
+            "fn": 86,
+            "fp": 60,
+            "tn": 447,
+            "tp": 400
+          },
+          "f1": 0.8456659619450317,
+          "false_positive_rate": 0.11834319526627218,
+          "precision": 0.8695652173913043,
+          "recall": 0.823045267489712,
+          "roc_auc": 0.9402947216337528
+        },
+        "score_kind": "decision_margin"
+      },
+      "validation_delta_from_t17": {
+        "accuracy": -0.001007049345417843,
+        "f1": -0.0008948846158147727,
+        "false_positive_rate": 0.0019723865877711994,
+        "precision": -0.0018944775978024797,
+        "recall": 0.0,
+        "roc_auc": 0.0002516213342423912
+      }
+    },
+    "random_forest": {
+      "baseline_cv": {
+        "mean": {
+          "accuracy": 0.9310899866968174,
+          "f1": 0.9302455584785481,
+          "false_positive_rate": 0.07398273736128236,
+          "precision": 0.9243154041281013,
+          "recall": 0.936346532616045,
+          "roc_auc": 0.9772918951015857
+        },
+        "std": {
+          "accuracy": 0.007057652104693099,
+          "f1": 0.0075093870048041945,
+          "false_positive_rate": 0.0055143476633780246,
+          "precision": 0.0052873691490941425,
+          "recall": 0.0131891840531582,
+          "roc_auc": 0.0020744174307537177
+        }
+      },
+      "candidate_count": 17,
+      "candidate_failures": 0,
+      "feature_importance": [
+        {
+          "feature": "permission_read_phone_state",
+          "mean_f1_decrease": 0.22732796664733151,
+          "std_f1_decrease": 0.013334195081798731
+        },
+        {
+          "feature": "permission_send_sms",
+          "mean_f1_decrease": 0.08072897922211894,
+          "std_f1_decrease": 0.004915098465568731
+        },
+        {
+          "feature": "permission_write_external_storage",
+          "mean_f1_decrease": 0.05227953223090701,
+          "std_f1_decrease": 0.005449666641831494
+        },
+        {
+          "feature": "manifest_activity_count",
+          "mean_f1_decrease": 0.032959714920924345,
+          "std_f1_decrease": 0.008184145859844843
+        },
+        {
+          "feature": "api_crypto_count",
+          "mean_f1_decrease": 0.02838113843044763,
+          "std_f1_decrease": 0.005022322139721294
+        },
+        {
+          "feature": "permission_internet",
+          "mean_f1_decrease": 0.02299165233316277,
+          "std_f1_decrease": 0.0041189570419995795
+        },
+        {
+          "feature": "manifest_receiver_count",
+          "mean_f1_decrease": 0.02005203224395352,
+          "std_f1_decrease": 0.002347198658584385
+        },
+        {
+          "feature": "manifest_service_count",
+          "mean_f1_decrease": 0.01839628644965082,
+          "std_f1_decrease": 0.0028890393190155747
+        },
+        {
+          "feature": "permission_access_network_state",
+          "mean_f1_decrease": 0.0166194859760881,
+          "std_f1_decrease": 0.004884347737113703
+        },
+        {
+          "feature": "api_reflection_count",
+          "mean_f1_decrease": 0.016465814031930637,
+          "std_f1_decrease": 0.005526004737737567
+        },
+        {
+          "feature": "permission_access_fine_location",
+          "mean_f1_decrease": 0.012897825000943696,
+          "std_f1_decrease": 0.003536007879055483
+        },
+        {
+          "feature": "api_dynamic_loading_count",
+          "mean_f1_decrease": 0.009533378045928154,
+          "std_f1_decrease": 0.0027134722686858364
+        },
+        {
+          "feature": "obfuscated_string_count",
+          "mean_f1_decrease": 0.008589698943570413,
+          "std_f1_decrease": 0.0028279198130313856
+        },
+        {
+          "feature": "permission_access_coarse_location",
+          "mean_f1_decrease": 0.006302757943033555,
+          "std_f1_decrease": 0.002102066466796681
+        },
+        {
+          "feature": "permission_receive_boot_completed",
+          "mean_f1_decrease": 0.006199861025636255,
+          "std_f1_decrease": 0.003158434807905465
+        },
+        {
+          "feature": "permission_read_external_storage",
+          "mean_f1_decrease": 0.0040066013405441695,
+          "std_f1_decrease": 0.0007991709823966095
+        },
+        {
+          "feature": "permission_read_sms",
+          "mean_f1_decrease": 0.003722221588432206,
+          "std_f1_decrease": 0.002708611154373717
+        },
+        {
+          "feature": "permission_call_phone",
+          "mean_f1_decrease": 0.002195572576442972,
+          "std_f1_decrease": 0.0009398456671002928
+        },
+        {
+          "feature": "permission_system_alert_window",
+          "mean_f1_decrease": 0.0014761077281139178,
+          "std_f1_decrease": 0.0015338293005639722
+        },
+        {
+          "feature": "permission_camera",
+          "mean_f1_decrease": 0.001337809919423183,
+          "std_f1_decrease": 0.0008245079159791191
+        },
+        {
+          "feature": "permission_receive_sms",
+          "mean_f1_decrease": 0.001062970938144392,
+          "std_f1_decrease": 0.0011743569246753655
+        },
+        {
+          "feature": "api_native_call_count",
+          "mean_f1_decrease": 0.0009543068349614492,
+          "std_f1_decrease": 0.0009258298415084551
+        },
+        {
+          "feature": "manifest_provider_count",
+          "mean_f1_decrease": 0.0001368819661227816,
+          "std_f1_decrease": 0.0007308808054986722
+        },
+        {
+          "feature": "has_native_library",
+          "mean_f1_decrease": 2.6845899880623137e-05,
+          "std_f1_decrease": 0.0006778126392183343
+        },
+        {
+          "feature": "permission_read_call_log",
+          "mean_f1_decrease": 0.0,
+          "std_f1_decrease": 0.0
+        },
+        {
+          "feature": "permission_write_call_log",
+          "mean_f1_decrease": 0.0,
+          "std_f1_decrease": 0.0
+        },
+        {
+          "feature": "permission_request_install_packages",
+          "mean_f1_decrease": 0.0,
+          "std_f1_decrease": 0.0
+        },
+        {
+          "feature": "permission_write_contacts",
+          "mean_f1_decrease": -9.69759383816604e-05,
+          "std_f1_decrease": 0.0002909278151449812
+        },
+        {
+          "feature": "permission_record_audio",
+          "mean_f1_decrease": -0.0005371889324949253,
+          "std_f1_decrease": 0.0007095139935642816
+        },
+        {
+          "feature": "permission_read_contacts",
+          "mean_f1_decrease": -0.0007783339875144346,
+          "std_f1_decrease": 0.0010673283076018385
+        }
+      ],
+      "refit_audit": {
+        "scaled": false,
+        "scaler_fit_rows": null,
+        "training_only_scaler_passed": true,
+        "warnings": []
+      },
+      "reload_prediction_and_score_match": true,
+      "retained_baseline_settings": true,
+      "selected_cv": {
+        "mean": {
+          "accuracy": 0.9310899866968174,
+          "f1": 0.9302455584785481,
+          "false_positive_rate": 0.07398273736128236,
+          "precision": 0.9243154041281013,
+          "recall": 0.936346532616045,
+          "roc_auc": 0.9772918951015857
+        },
+        "parameters": {
+          "class_weight": null,
+          "max_depth": null,
+          "max_features": "sqrt",
+          "max_samples": null,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "n_estimators": 200
+        },
+        "std": {
+          "accuracy": 0.007057652104693099,
+          "f1": 0.0075093870048041945,
+          "false_positive_rate": 0.0055143476633780246,
+          "precision": 0.0052873691490941425,
+          "recall": 0.0131891840531582,
+          "roc_auc": 0.0020744174307537177
+        }
+      },
+      "selected_index": 0,
+      "selected_parameters": {
+        "class_weight": null,
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_samples": null,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 200
+      },
+      "status": "succeeded",
+      "t17_validation": {
+        "accuracy": 0.9375629405840886,
+        "confusion_matrix": {
+          "fn": 34,
+          "fp": 28,
+          "tn": 479,
+          "tp": 452
+        },
+        "f1": 0.9358178053830227,
+        "false_positive_rate": 0.055226824457593686,
+        "precision": 0.9416666666666667,
+        "recall": 0.9300411522633745,
+        "roc_auc": 0.9733301677746122
+      },
+      "validation": {
+        "feature_profile_subgroups": {
+          "novel_profile": {
+            "metrics": {
+              "accuracy": 0.9229249011857708,
+              "confusion_matrix": {
+                "fn": 21,
+                "fp": 18,
+                "tn": 237,
+                "tp": 230
+              },
+              "f1": 0.9218436873747495,
+              "false_positive_rate": 0.07058823529411765,
+              "precision": 0.9274193548387096,
+              "recall": 0.9163346613545816,
+              "roc_auc": 0.9687368174361377
+            },
+            "rows": 506
+          },
+          "training_seen_profile": {
+            "metrics": {
+              "accuracy": 0.9527720739219713,
+              "confusion_matrix": {
+                "fn": 13,
+                "fp": 10,
+                "tn": 242,
+                "tp": 222
+              },
+              "f1": 0.9507494646680942,
+              "false_positive_rate": 0.03968253968253968,
+              "precision": 0.9568965517241379,
+              "recall": 0.9446808510638298,
+              "roc_auc": 0.9779972982100641
+            },
+            "rows": 487
+          }
+        },
+        "metrics": {
+          "accuracy": 0.9375629405840886,
+          "confusion_matrix": {
+            "fn": 34,
+            "fp": 28,
+            "tn": 479,
+            "tp": 452
+          },
+          "f1": 0.9358178053830227,
+          "false_positive_rate": 0.055226824457593686,
+          "precision": 0.9416666666666667,
+          "recall": 0.9300411522633745,
+          "roc_auc": 0.9733301677746122
+        },
+        "score_kind": "uncalibrated_positive_class_probability"
+      },
+      "validation_delta_from_t17": {
+        "accuracy": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.0
+      }
+    },
+    "rbf_svm": {
+      "baseline_cv": {
+        "mean": {
+          "accuracy": 0.900590176123426,
+          "f1": 0.8988519602923505,
+          "false_positive_rate": 0.09815043156596795,
+          "precision": 0.8985996851833221,
+          "recall": 0.8992836914875895,
+          "roc_auc": 0.956135488705765
+        },
+        "std": {
+          "accuracy": 0.004929458775717507,
+          "f1": 0.004295793422990304,
+          "false_positive_rate": 0.01363282363608903,
+          "precision": 0.012098256537687006,
+          "recall": 0.007121028533944846,
+          "roc_auc": 0.0008527670616741191
+        }
+      },
+      "candidate_count": 24,
+      "candidate_failures": 0,
+      "feature_importance": [
+        {
+          "feature": "permission_read_phone_state",
+          "mean_f1_decrease": 0.17000222739667042,
+          "std_f1_decrease": 0.009330140144375125
+        },
+        {
+          "feature": "permission_access_network_state",
+          "mean_f1_decrease": 0.08526866169959356,
+          "std_f1_decrease": 0.011551217717476083
+        },
+        {
+          "feature": "permission_send_sms",
+          "mean_f1_decrease": 0.08447143248546357,
+          "std_f1_decrease": 0.0059429488737728475
+        },
+        {
+          "feature": "permission_internet",
+          "mean_f1_decrease": 0.038481777572450936,
+          "std_f1_decrease": 0.00723807857441563
+        },
+        {
+          "feature": "permission_write_external_storage",
+          "mean_f1_decrease": 0.03821569408109008,
+          "std_f1_decrease": 0.004155482776769031
+        },
+        {
+          "feature": "manifest_receiver_count",
+          "mean_f1_decrease": 0.023660753421700775,
+          "std_f1_decrease": 0.0046970380221650785
+        },
+        {
+          "feature": "api_crypto_count",
+          "mean_f1_decrease": 0.02130247508749833,
+          "std_f1_decrease": 0.004526601576159996
+        },
+        {
+          "feature": "permission_access_fine_location",
+          "mean_f1_decrease": 0.020921861564878963,
+          "std_f1_decrease": 0.004464498488649118
+        },
+        {
+          "feature": "api_dynamic_loading_count",
+          "mean_f1_decrease": 0.018959842040134477,
+          "std_f1_decrease": 0.006010347474721753
+        },
+        {
+          "feature": "permission_call_phone",
+          "mean_f1_decrease": 0.017773781170251256,
+          "std_f1_decrease": 0.0028031979213554354
+        },
+        {
+          "feature": "manifest_service_count",
+          "mean_f1_decrease": 0.01479456336184748,
+          "std_f1_decrease": 0.005184112616988115
+        },
+        {
+          "feature": "permission_receive_boot_completed",
+          "mean_f1_decrease": 0.014776258421820065,
+          "std_f1_decrease": 0.004443681224930815
+        },
+        {
+          "feature": "manifest_activity_count",
+          "mean_f1_decrease": 0.011860532207729091,
+          "std_f1_decrease": 0.0030414772070773114
+        },
+        {
+          "feature": "permission_access_coarse_location",
+          "mean_f1_decrease": 0.0102827513032123,
+          "std_f1_decrease": 0.002729278092315296
+        },
+        {
+          "feature": "permission_read_contacts",
+          "mean_f1_decrease": 0.00915615787512567,
+          "std_f1_decrease": 0.001359016823231917
+        },
+        {
+          "feature": "has_native_library",
+          "mean_f1_decrease": 0.00799892442465503,
+          "std_f1_decrease": 0.0020556794476722273
+        },
+        {
+          "feature": "permission_read_call_log",
+          "mean_f1_decrease": 0.0069776415050513355,
+          "std_f1_decrease": 0.001663758099274472
+        },
+        {
+          "feature": "manifest_provider_count",
+          "mean_f1_decrease": 0.006962071224819855,
+          "std_f1_decrease": 0.0022844101293430833
+        },
+        {
+          "feature": "permission_write_contacts",
+          "mean_f1_decrease": 0.006429749171434196,
+          "std_f1_decrease": 0.002128164486633566
+        },
+        {
+          "feature": "permission_system_alert_window",
+          "mean_f1_decrease": 0.006153572104588034,
+          "std_f1_decrease": 0.0024141795566448095
+        },
+        {
+          "feature": "obfuscated_string_count",
+          "mean_f1_decrease": 0.005861664864245575,
+          "std_f1_decrease": 0.0017346864568266388
+        },
+        {
+          "feature": "permission_read_sms",
+          "mean_f1_decrease": 0.005260637284960701,
+          "std_f1_decrease": 0.0034894120040999195
+        },
+        {
+          "feature": "permission_receive_sms",
+          "mean_f1_decrease": 0.0039203738357198705,
+          "std_f1_decrease": 0.0024257131027158783
+        },
+        {
+          "feature": "permission_camera",
+          "mean_f1_decrease": 0.0038713696745296565,
+          "std_f1_decrease": 0.0027526517594813785
+        },
+        {
+          "feature": "permission_read_external_storage",
+          "mean_f1_decrease": 0.002686632536025235,
+          "std_f1_decrease": 0.0021988261524231324
+        },
+        {
+          "feature": "api_native_call_count",
+          "mean_f1_decrease": 0.002455489666334465,
+          "std_f1_decrease": 0.0021851906217177763
+        },
+        {
+          "feature": "permission_write_call_log",
+          "mean_f1_decrease": 0.0014826671672041436,
+          "std_f1_decrease": 0.0014918077105314528
+        },
+        {
+          "feature": "permission_record_audio",
+          "mean_f1_decrease": 0.0014495370450197554,
+          "std_f1_decrease": 0.0017985995850494168
+        },
+        {
+          "feature": "api_reflection_count",
+          "mean_f1_decrease": 0.0013914669186545492,
+          "std_f1_decrease": 0.0012016587169391274
+        },
+        {
+          "feature": "permission_request_install_packages",
+          "mean_f1_decrease": 0.0,
+          "std_f1_decrease": 0.0
+        }
+      ],
+      "refit_audit": {
+        "scaled": true,
+        "scaler_fit_rows": 7967,
+        "training_only_scaler_passed": true,
+        "warnings": []
+      },
+      "reload_prediction_and_score_match": true,
+      "retained_baseline_settings": false,
+      "selected_cv": {
+        "mean": {
+          "accuracy": 0.9042302387877958,
+          "f1": 0.9042660026448178,
+          "false_positive_rate": 0.11196054254007397,
+          "precision": 0.8882707189059275,
+          "recall": 0.9210162892410004,
+          "roc_auc": 0.9485338882826021
+        },
+        "parameters": {
+          "classifier__C": 10.0,
+          "classifier__class_weight": "balanced",
+          "classifier__gamma": 0.1
+        },
+        "std": {
+          "accuracy": 0.003464949980106703,
+          "f1": 0.003001740530143203,
+          "false_positive_rate": 0.011759920115971753,
+          "precision": 0.009839238112084911,
+          "recall": 0.00818033269965738,
+          "roc_auc": 0.0033824491266999904
+        }
+      },
+      "selected_index": 16,
+      "selected_parameters": {
+        "classifier__C": 10.0,
+        "classifier__class_weight": "balanced",
+        "classifier__gamma": 0.1
+      },
+      "status": "succeeded",
+      "t17_validation": {
+        "accuracy": 0.9103726082578046,
+        "confusion_matrix": {
+          "fn": 48,
+          "fp": 41,
+          "tn": 466,
+          "tp": 438
+        },
+        "f1": 0.9077720207253887,
+        "false_positive_rate": 0.08086785009861933,
+        "precision": 0.9144050104384134,
+        "recall": 0.9012345679012346,
+        "roc_auc": 0.9598643679840261
+      },
+      "validation": {
+        "feature_profile_subgroups": {
+          "novel_profile": {
+            "metrics": {
+              "accuracy": 0.8675889328063241,
+              "confusion_matrix": {
+                "fn": 22,
+                "fp": 45,
+                "tn": 210,
+                "tp": 229
+              },
+              "f1": 0.8723809523809524,
+              "false_positive_rate": 0.17647058823529413,
+              "precision": 0.8357664233576643,
+              "recall": 0.9123505976095617,
+              "roc_auc": 0.9303960628075933
+            },
+            "rows": 506
+          },
+          "training_seen_profile": {
+            "metrics": {
+              "accuracy": 0.9548254620123203,
+              "confusion_matrix": {
+                "fn": 12,
+                "fp": 10,
+                "tn": 242,
+                "tp": 223
+              },
+              "f1": 0.9529914529914529,
+              "false_positive_rate": 0.03968253968253968,
+              "precision": 0.9570815450643777,
+              "recall": 0.948936170212766,
+              "roc_auc": 0.9761820330969267
+            },
+            "rows": 487
+          }
+        },
+        "metrics": {
+          "accuracy": 0.9103726082578046,
+          "confusion_matrix": {
+            "fn": 34,
+            "fp": 55,
+            "tn": 452,
+            "tp": 452
+          },
+          "f1": 0.9103726082578046,
+          "false_positive_rate": 0.10848126232741617,
+          "precision": 0.8915187376725838,
+          "recall": 0.9300411522633745,
+          "roc_auc": 0.957133058984911
+        },
+        "score_kind": "decision_margin"
+      },
+      "validation_delta_from_t17": {
+        "accuracy": 0.0,
+        "f1": 0.0026005875324159877,
+        "false_positive_rate": 0.027613412228796846,
+        "precision": -0.02288627276582955,
+        "recall": 0.028806584362139898,
+        "roc_auc": -0.002731308999115112
+      }
+    }
+  },
+  "private_evidence": {
+    "artifacts": {
+      "candidates/gaussian_nb-000.json": "d11b2de181b9b5eb8183dceb6e541869a6552ecf2b599d12d3a81e1af8569578",
+      "candidates/gaussian_nb-001.json": "371cd6915f02e3f412b799ef29dee7d292004a7e2012f9406b1101d944742a69",
+      "candidates/gaussian_nb-002.json": "80ea5b39571e9cc8bfb50fdd463146fcb794540916c21004253a7e95dd6d02f9",
+      "candidates/gaussian_nb-003.json": "0c807e2a7c966f47696c90f9d1380bf585d45c2e0de79d48fb2a387d3c740208",
+      "candidates/gaussian_nb-004.json": "f02b65fa57194fd99826db5bfedcd13c0aa126f2e9af050d9ee299951f0a8087",
+      "candidates/gaussian_nb-005.json": "33cdba3aa88c61f3bf2290a58d187c86a12f1346b21ac8be9f4ddeddbd5ffbe6",
+      "candidates/gaussian_nb-006.json": "9da235a02c214c0108f10be272959a61346ebb536645391f7a003aaf16100d82",
+      "candidates/gaussian_nb-007.json": "414edd276540c1cd008f46e3de9b93ae5e6ea1e360643ee8961cb0c095d3f943",
+      "candidates/gaussian_nb-008.json": "0f398c9ddb992af0f70dc7e7c9eb05d8fce1c31ce548bbe6215f687042f0598b",
+      "candidates/gaussian_nb-009.json": "49764bfb2b0c2eed0e262ac63aa78631b738ef2ee5eb0da54cc4f60acca36789",
+      "candidates/gaussian_nb-010.json": "011a754689d10224cecb5e042fe957f478af2276cab617b49bdd0d0d3b5eed1f",
+      "candidates/gaussian_nb-011.json": "14d7dfab97b8e027aa04756eae5a07780765120a4e6f6d6346601b146959672f",
+      "candidates/gaussian_nb-012.json": "eb1a66199918a7c60c7a5ed5a7e84c2fee4287e666811415a0658ee168f3e170",
+      "candidates/gaussian_nb-013.json": "c7d3e40c05e93d06b6ab50859a586fa975849183528da0a1aa91dbd12bbecb77",
+      "candidates/gaussian_nb-014.json": "108186f65dc5a9696aa2c2c881ba1adb7318d0e918fdbc1818cdc152dc8588e6",
+      "candidates/gaussian_nb-015.json": "bb7324778e8fd9c8f02e9909d4c75dc71b1fa9dfc30d1cc0c0f81e7df9de5638",
+      "candidates/gaussian_nb-016.json": "26d1ee15709287ddc9390b4560cdd1ee9d8b1fefb4e29abcb0ef440719332a6e",
+      "candidates/gaussian_nb-017.json": "b32c1ca6d2dff6d5aa551f0f54b7930c0a9b5b0cdd44267e4066741a00825012",
+      "candidates/gaussian_nb-018.json": "2143c84b40b5786ad50315e7cdf868163fb44648fcc4575dcef8b592e055316a",
+      "candidates/gaussian_nb-019.json": "2872c734294547f54121a5a7fb20c2105878558b2de88c4c5d9d97fe8b521918",
+      "candidates/logistic_regression-000.json": "46bf8649398caf0aba28a21bcfac57043749a9dea47138dd2a82bd899e65ffbd",
+      "candidates/logistic_regression-001.json": "152ddc44d83dafdfdacdc8250887fbf5200ebff9c7e9e17f67e4af0f86377fe9",
+      "candidates/logistic_regression-002.json": "ef692cd485ed63be64f491017eb2fb1dca064b8967ad5ca20f9ae4aeb550443b",
+      "candidates/logistic_regression-003.json": "3c63bddaa503a0475437a46f2f7a477a9abb32e32d430f2e0aa6d4ac0d4035c8",
+      "candidates/logistic_regression-004.json": "8c55c5720d8f0520e9adf58be53d509f5e1578e0f1df2895483d756933a86e46",
+      "candidates/logistic_regression-005.json": "35db438f40d092f216ba31bfe792b5bfcf56b40f0edd4725cd615ac086da72f5",
+      "candidates/logistic_regression-006.json": "61118ac153985324e9caec7ebcb8260ea115100d853c4fbae57c08b595ec569f",
+      "candidates/logistic_regression-007.json": "e03fd6b3bcf1bd42b6cedd70abb972055353862281f7eaf48ec618291620a713",
+      "candidates/logistic_regression-008.json": "64d84a99c8df2d93f685a700a2342a88e776ef2cb2cdde2e4e5e8defb275aa17",
+      "candidates/logistic_regression-009.json": "dc9fc0d74328b26af133caae0c423f546dca05e48532cb2ab3061e379212674e",
+      "candidates/logistic_regression-010.json": "6997f90093bb151949c5731c55ef55b60595a68e67a94e41586423b6081ad647",
+      "candidates/logistic_regression-011.json": "9a7a4dc9303459f944964810061312b2c8c1049c536cebb1935f716e46b655ed",
+      "candidates/random_forest-000.json": "860cbaa8ee6984764153df3fc33ec9adee6a6221c6ecdc0cb947dcd366dd63ab",
+      "candidates/random_forest-001.json": "1ea1696f74bfb2f696dce15495d17324b3d3e424bfc0e40afc360cd16ec4a3a8",
+      "candidates/random_forest-002.json": "deb437347d49825d74dc31ea224f5e56b3cdcf5e49d67af6696feb55b4454b6c",
+      "candidates/random_forest-003.json": "c89007d3f2b4f6153cd359d3e8e05ffec4949f083aaa0fcdb67ea9343efef09a",
+      "candidates/random_forest-004.json": "8d141e8447ed1b35dd826c24f169107b2e2ca4d66593856729d4a65e055e64c8",
+      "candidates/random_forest-005.json": "22ccc76873d70d8fec25a5533ececce7818c43f41053a3d23870833f1e0c103d",
+      "candidates/random_forest-006.json": "d4055fce83b8713da084dc31d79ee8275a86dd89ec2ec5959368a3222cc8dd7e",
+      "candidates/random_forest-007.json": "45b70246f50a111ac6b92563ed9978c4cffd8050e2ebc6d9600b9207ec611795",
+      "candidates/random_forest-008.json": "3ff987c21c9c4fa16c5a59dd60768d006aa8bcbab20b455aa2857e4283226e0a",
+      "candidates/random_forest-009.json": "a2f63968f6b080cb0c910499e47999f9a15bdcbcb8ba1af07e86612e8020a2a0",
+      "candidates/random_forest-010.json": "7890d23b9a6da8f4938987bcca4c1bbd919536890c443cf3394a471e480e0013",
+      "candidates/random_forest-011.json": "0cd3c748e444d0a06260e1082b4f391a645e81e684062b8f2e47f0a45884113a",
+      "candidates/random_forest-012.json": "770cbecbf91e31a86131fe4489465fd06c2b20200144f82f55572072e997db5b",
+      "candidates/random_forest-013.json": "4e3ba4303b2574cd7bebd318c624f349dce46e895a5bfa81d62ef03ea5aba552",
+      "candidates/random_forest-014.json": "c91747f5fefea5a802f485bc223523517961de1fb7643f2d96ff45abadf3e871",
+      "candidates/random_forest-015.json": "54d7e54f49c7d2a40269dfaccc6e4c14647eca17645566ca13dacfdecf981a61",
+      "candidates/random_forest-016.json": "e0a9a8d3b2274330490c044e2193822e1274e08c59e3c31b26839812b8a995ac",
+      "candidates/rbf_svm-000.json": "8da52752c575561db1beb3f246ab8a12f87cf69cbc2768b7e290cf4d6de3e0cc",
+      "candidates/rbf_svm-001.json": "73d9ce25a5949eb77a4afb60a457c85a4abb14f04aca3b432b173217aecfcf86",
+      "candidates/rbf_svm-002.json": "1f1838521763cb5ee197628d466f7bfc238e9f2d9b65fd3cd9634e623abc6837",
+      "candidates/rbf_svm-003.json": "52d1db68ef89979da7088b084b1336b952dcf7f647ba9673bd8feacd17d5862d",
+      "candidates/rbf_svm-004.json": "2792a93129a44afd3e34e2f6a067c162be74e615b07aa9d370b0e4ecd5d4332d",
+      "candidates/rbf_svm-005.json": "8cadd5ce02927b5fb81baa6aa834c99612a3ddd016041a900a33deb4aa7dea4d",
+      "candidates/rbf_svm-006.json": "d8dc1c98ff1e7694df285ff6408ba31488a2f051adb9353ccf57c6c22a7def51",
+      "candidates/rbf_svm-007.json": "5566b9c523ac10a9b6b59170d5a6438b7e92d1e3d019a65b6766f0cba2935151",
+      "candidates/rbf_svm-008.json": "aeabb30a3eeb50297ed4ba87ae01e0858d4e073213c53fb0c896a85eae1ff53b",
+      "candidates/rbf_svm-009.json": "5f96e3d162c38c1fe02da36c6dd17c4a9aabdb951a30a85e413de1a6717b25dd",
+      "candidates/rbf_svm-010.json": "2bab4d88bd845cd159c8957b5a31e3b99ec4ecb67b030fd0e2b23910d263d875",
+      "candidates/rbf_svm-011.json": "d5c19e801398b556d98675b4a6b25b54273b258f88526f9b342c066431e9fa19",
+      "candidates/rbf_svm-012.json": "acf73665ca6c55a803e80a93cf701c1395e686e44edf359b777156acbc8d592f",
+      "candidates/rbf_svm-013.json": "0e9c8115823564f339603eb024fa200418a283e4803d1cd585dcd4a4e999fd42",
+      "candidates/rbf_svm-014.json": "ff877189e9cd0e7499d9bf8b0603c936e301fc4b8f7049505f383697d2175414",
+      "candidates/rbf_svm-015.json": "2e4d4bbe6a49021496a68d93e0d14e1236dd3f3f9b01ddcee6c533bf27de6585",
+      "candidates/rbf_svm-016.json": "4a321dd219980540ddcfbee81f67693f68d057bb84dca4f4c639fd1955afdb09",
+      "candidates/rbf_svm-017.json": "4b66dbfbd537e65f0f0a5b6bf5b0a6823cd59f05442b0896afe61f5bac407ee3",
+      "candidates/rbf_svm-018.json": "0aa48205a64445bf0d0c74988669bbf39b2f4ffc34bb0e0c5efe34cc82fe989a",
+      "candidates/rbf_svm-019.json": "08c062dfb8edffb98b6d16b2a4a0e453bb53a3ceac7e243f13c33e2843e6a973",
+      "candidates/rbf_svm-020.json": "3835fdc45ccf239f419952fdb75572858ead34e576253345babaea2ee38f2b85",
+      "candidates/rbf_svm-021.json": "d03278cb326d55815a693fa719ed5180ae95c3acabdb16cbef31cc8e1900cc49",
+      "candidates/rbf_svm-022.json": "02bba4b60e36771c566f5ac2654e5e735018973fb4de580a064834cf6b888c8b",
+      "candidates/rbf_svm-023.json": "624ae93b75adb1f0e484131b28739964798a76d8bd47003e915dc8ebacb04882",
+      "gaussian_nb-comparison.json": "627564ba6d39e8568e598e194ee9b8dd438b5897eaf572300050d669719badef",
+      "gaussian_nb-importance.json": "76cab89c2318e36324193548fa833798fa89946114c0e010b53a2fe12b8def75",
+      "gaussian_nb.joblib": "c35db2da8c97da815ed21f9cb921b08d6e0110b78656afcecdcf0487b0be8de0",
+      "leakage.json": "b71223de766fd9b77eb39b1d494b30d5226e5563003d67aeceac3d99e14947d0",
+      "logistic_regression-comparison.json": "516e9d90388edba060211cffaebaf82ba92169a845497d35cce65e1f31284949",
+      "logistic_regression-importance.json": "3e2595fbba1b04c79e7be4f60c3ed477a318452e20c65fe60242b92be2009951",
+      "logistic_regression.joblib": "932d70106d1d333d62a54d6d70be0ba11932cc871b887f06514f80c398b4dcd9",
+      "protocol.json": "bdb8fc11e309049c44b709b13f070d91b6816996e1515e03f5fea2d71297faf2",
+      "random_forest-comparison.json": "026c21be06007ae6243c96e7f28c1e1404d2b8508ae5220b2a966bef7c389f85",
+      "random_forest-importance.json": "a0834a450ef630859f38403b7f21ce150f67a7d515cbeb5b456790763904c42f",
+      "random_forest.joblib": "be5b23441bb7c1055fe86b67d9842a54ae040fed77963e633b06babfc6124568",
+      "rbf_svm-comparison.json": "b09d1e47263bc5fd71d786d4322c3fa19ce487aea285212bca06046191201314",
+      "rbf_svm-importance.json": "ed301c45295ec9532d876f366970934e7bde07744e1aeaf0bc5bf40e6d5b7726",
+      "rbf_svm.joblib": "f2035f65461bf0bde1e0742212d731b2c46b09b3f1ac5e5edd479ce90aef6b82"
+    },
+    "lock_sha256": "cbbd1b8101e1f1e18379cdb0962ceca496614ff18031f35a457fd87c9f5679f9",
+    "read_guard_sha256": "e2dc3df81c610806a85a6c061a1e1d7d679178bf49db24ef44b351c8e6ed8ec5",
+    "report_sha256": "aba8c32de14c0d0b728f0e3678f41dd9fb6e876980d5bced89cb147d51a52b77",
+    "root": ".private/models/tuning/v1"
+  },
+  "protocol": {
+    "baseline_report_sha256": "797a634669e222ee4e21cb12cb30d3d9bb04804b6e862cacd18646267f931139",
+    "baseline_source_sha256": "7411034bd8ec64cf2a797c0fef521d97ad8295351a35a29527162733fd5e023e",
+    "calibration_or_threshold_tuning": false,
+    "candidate_zero": "T17 baseline",
+    "dataset_sha256": "cd1cf9a49bea68176fcf7de0954955556f0f0619b15355442f4ebb296fef192d",
+    "dependencies": {
+      "cloudpickle": "3.1.2",
+      "joblib": "1.6.0",
+      "narwhals": "2.29.0",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "format_version": 1,
+    "importance": {
+      "metric": "f1",
+      "partition": "validation",
+      "repeats": 10,
+      "seed": 42,
+      "used_for_selection_or_retuning": false
+    },
+    "native_threads_per_fit": 1,
+    "preprocessing": "Refit inside each training fold; selected estimator refit on train only.",
+    "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f",
+    "schema_version": "1.0.0",
+    "search_backend": "loky isolated processes",
+    "seed": 42,
+    "selection": "Max mean training-fold holdout F1; ties: ROC-AUC, lower FPR, earlier index.",
+    "task": "T22",
+    "test_features_read": false,
+    "train_rows": 7967,
+    "training_source_sha256": "2d1eeb27b28896a2d07d2faa82e14c769684e90c6018a852e903e350567a87b2",
+    "tuning_protocol_version": "1.0.0",
+    "validation_rows": 993,
+    "workers": 2
+  },
+  "search_counts": {
+    "gaussian_nb": {
+      "candidates": 20,
+      "completed_fold_fits": 100,
+      "failed_candidates": 0
+    },
+    "logistic_regression": {
+      "candidates": 12,
+      "completed_fold_fits": 60,
+      "failed_candidates": 0
+    },
+    "random_forest": {
+      "candidates": 17,
+      "completed_fold_fits": 85,
+      "failed_candidates": 0
+    },
+    "rbf_svm": {
+      "candidates": 24,
+      "completed_fold_fits": 120,
+      "failed_candidates": 0
+    }
+  },
+  "selection_folds": {
+    "group_key": "frozen corpus group_id",
+    "group_overlap_per_fold": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "holdout_coverage": "Each training row exactly once",
+    "n_splits": 5,
+    "type": "StratifiedGroupKFold"
+  },
+  "source_artifact_sha256": {
+    "docs/tuning.md": "cde2de06bf17d39476c359347e210358cf8eaa95fedc2367253096d05f83c045",
+    "src/androidsafe/tuning.py": "2d1eeb27b28896a2d07d2faa82e14c769684e90c6018a852e903e350567a87b2",
+    "tests/test_api.py": "28ed9f87897c0239aff67ba0c7beb281b3fbaf991ccc93b7ecf13eb60a3fe396",
+    "tests/test_tuning.py": "2cab23a09ab671c355e35ea7b89db4a52f41db73b8fe5dc729618996e934d3be"
+  },
+  "status": "completed_and_locally_verified",
+  "task": "T22",
+  "test_predictions_or_metrics_computed": false,
+  "total_completed_fold_fits": 365,
+  "verified_at": "2026-11-19T00:24:22.598275+00:00",
+  "verified_on": "2026-11-18",
+  "working_tree_changes_not_committed": true
+}

@@ -1,0 +1,239 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "AndroidSafe privacy scan API",
+    "version": "1.0.0",
+    "description": "Independent manifest-only privacy scans. This API does not use or expose ML feature vectors."
+  },
+  "security": [{"bearerAuth": []}],
+  "paths": {
+    "/api/v1/privacy-scans": {
+      "post": {
+        "operationId": "createPrivacyScan",
+        "summary": "Admit one APK for a static privacy scan",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["apk"],
+                "properties": {"apk": {"type": "string", "format": "binary"}}
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Persisted queued privacy scan",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/AcceptedPrivacyScan"}
+              }
+            },
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {"type": "string"}
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {"const": "no-store"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/privacy-scans/{scan_id}": {
+      "get": {
+        "operationId": "getPrivacyScan",
+        "summary": "Read an owner-scoped privacy scan",
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {"$ref": "#/components/schemas/ScanId"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current privacy scan snapshot",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/PrivacyScan"}
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {"const": "no-store"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {"type": "http", "scheme": "bearer"}
+    },
+    "schemas": {
+      "ScanId": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "Sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "Timestamp": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "PrivacySchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema_version", "schema_fingerprint"],
+        "properties": {
+          "schema_version": {"const": "1.1.0"},
+          "schema_fingerprint": {"$ref": "#/components/schemas/Sha256"}
+        }
+      },
+      "LocationFinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requested", "permissions"],
+        "properties": {
+          "requested": {"type": "boolean"},
+          "permissions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "android.permission.ACCESS_FINE_LOCATION",
+                "android.permission.ACCESS_COARSE_LOCATION",
+                "android.permission.ACCESS_BACKGROUND_LOCATION"
+              ]
+            }
+          }
+        }
+      },
+      "CameraFinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requested", "permissions"],
+        "properties": {
+          "requested": {"type": "boolean"},
+          "permissions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"const": "android.permission.CAMERA"}
+          }
+        }
+      },
+      "MicrophoneFinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requested", "permissions"],
+        "properties": {
+          "requested": {"type": "boolean"},
+          "permissions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"const": "android.permission.RECORD_AUDIO"}
+          }
+        }
+      },
+      "PrivacyFinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "location", "camera", "microphone"],
+        "properties": {
+          "schema": {"$ref": "#/components/schemas/PrivacySchema"},
+          "location": {"$ref": "#/components/schemas/LocationFinding"},
+          "camera": {"$ref": "#/components/schemas/CameraFinding"},
+          "microphone": {"$ref": "#/components/schemas/MicrophoneFinding"}
+        }
+      },
+      "PrivacyScan": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "api_version", "scan_id", "sample", "created_at", "updated_at",
+          "status", "privacy", "error"
+        ],
+        "properties": {
+          "api_version": {"const": "1.0.0"},
+          "scan_id": {"$ref": "#/components/schemas/ScanId"},
+          "sample": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sha256", "size_bytes"],
+            "properties": {
+              "sha256": {"$ref": "#/components/schemas/Sha256"},
+              "size_bytes": {"type": "integer", "minimum": 1}
+            }
+          },
+          "created_at": {"$ref": "#/components/schemas/Timestamp"},
+          "updated_at": {"$ref": "#/components/schemas/Timestamp"},
+          "status": {"enum": ["queued", "analyzing", "completed", "failed"]},
+          "privacy": {
+            "oneOf": [
+              {"type": "null"},
+              {"$ref": "#/components/schemas/PrivacyFinding"}
+            ]
+          },
+          "error": {
+            "oneOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["code"],
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "parse_failed", "runtime_failed", "invalid_result", "scan_timeout"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "completed"}}},
+            "then": {
+              "properties": {
+                "privacy": {"$ref": "#/components/schemas/PrivacyFinding"},
+                "error": {"const": null}
+              }
+            },
+            "else": {
+              "properties": {
+                "privacy": {"const": null}
+              }
+            }
+          },
+          {
+            "if": {"properties": {"status": {"const": "failed"}}},
+            "then": {
+              "properties": {
+                "privacy": {"const": null},
+                "error": {"type": "object"}
+              }
+            }
+          }
+        ]
+      },
+      "AcceptedPrivacyScan": {
+        "$ref": "#/components/schemas/PrivacyScan"
+      }
+    }
+  }
+}

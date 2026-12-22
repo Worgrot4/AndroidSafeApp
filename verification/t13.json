@@ -1,0 +1,69 @@
+{
+  "task": "T13",
+  "status": "local_implementation_ready_for_review",
+  "validation_date": "2026-11-13",
+  "validation_platform": "macOS",
+  "api_contract": "1.0.0",
+  "artifacts": {
+    "src/androidsafe/api.py": "fb8f299b9ec5e4962a0f45c40e799f043cdb5a4934f6501c0a81cca3c88dc62e",
+    "src/androidsafe/api_auth.py": "fad701e852524fc25e23351a06829f09fe6c1440ec24c3a1fa5dba60b15ca7c9",
+    "src/androidsafe/api_upload.py": "609c9ff832ef7a3bcad37d911b6dd44c0981f15e17b4c61bf72607734e9c1015",
+    "src/androidsafe/scan_store.py": "de900c3a48df7155ad1ed64526225bcbdf024c5e173d9755969a9ae2ed3f476c",
+    "src/androidsafe/scan_worker.py": "a5414b65a07211a4fe46f5ac84d38475e78a0e5c4ae82ddf3e4490a0aa7fac11",
+    "tests/test_api.py": "8a57136f1b09696116d0d9f83fdaa85b21bb40dc18b889d4cf4f694e60fe86fe"
+  },
+  "checks": {
+    "api_acceptance_tests": {
+      "passed": 29,
+      "failed": 0,
+      "real_parser_cases": 2
+    },
+    "full_suite": {
+      "passed": 389,
+      "skipped": 3,
+      "failed": 0,
+      "apktool_integration_enabled": true
+    },
+    "live_http_smoke": {
+      "bind": "127.0.0.1",
+      "authenticated_upload": 202,
+      "persisted_poll": 200,
+      "temporary_workspace_removed": true
+    },
+    "ruff": "passed",
+    "pip_check": "passed",
+    "diff_whitespace": "passed"
+  },
+  "dependencies": {
+    "starlette": "0.52.1",
+    "uvicorn": "0.54.0",
+    "python-multipart": "0.0.33",
+    "httpx": "0.28.1"
+  },
+  "verified_behaviors": [
+    "Bearer authentication precedes request-body consumption; credentials rotate/revoke without restart.",
+    "Unknown, expired and other-owner scans have indistinguishable 404 responses.",
+    "Single-file streaming multipart limits reject extra parts, oversize/truncation and disconnects without staging residue.",
+    "202 follows private atomic, fsynced snapshot publication; duplicate hashes get separate owner-scoped scan IDs.",
+    "A new API process reads persisted status; polling works while the artifact lock is held.",
+    "One-job orchestration persists analyzing and terminal results; parse errors have no partial classification.",
+    "Invalid/nonfinite scores, incompatible feature identities and contradictory verdicts fail without a partial classification.",
+    "Missing model fails explicitly as model_unavailable without invoking parsers.",
+    "Atomic publication failure preserves the old snapshot; interrupted jobs are not silently reclaimed.",
+    "Four concurrent admissions bound per-process staging; excess admissions return 429.",
+    "Separate explicit scan-record retention preserves corpus, tools and credentials."
+  ],
+  "limitations": [
+    "File-based local scan adapter only; PostgreSQL schema/migrations remain T12.",
+    "Single explicit worker, no distributed queue, automatic lease recovery or retry guarantees; these remain T19.",
+    "No trained model is shipped; successful real-parser integration tests use an explicitly synthetic classifier fixture, not learned predictions.",
+    "No detection accuracy, calibration or LLM-quality claims are made.",
+    "Loopback HTTP is development-only; hosted HTTPS and operational controls remain deployment work.",
+    "T05 OS-enforced filesystem/network isolation is still deferred; intake/parsing retain account privileges.",
+    "No remote CI success or Windows/Linux acceptance is claimed.",
+    "The initial full-suite attempt hit transient disk exhaustion; its failing fixture and the entire suite passed on retry without a code change."
+  ],
+  "staged_ci_safeguards_included": false,
+  "docker_added": false,
+  "new_markdown_files": []
+}

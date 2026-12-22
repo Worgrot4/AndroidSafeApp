@@ -1,0 +1,111 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: AndroidSafe staging dashboard and separate private artifact storage
+Parameters:
+  ApiVpcOriginId:
+    Type: String
+    Default: ''
+    Description: Existing CloudFront VPC origin for the private HTTPS API
+  ApiOriginDomain:
+    Type: String
+    Default: ''
+    Description: Private origin hostname covered by its TLS certificate
+Rules:
+  ApiParametersTogether:
+    Assertions:
+      - Assert: !Equals [!Equals [!Ref ApiVpcOriginId, ''], !Equals [!Ref ApiOriginDomain, '']]
+        AssertDescription: Supply both API origin parameters or leave both empty
+Conditions:
+  HasApi: !Not [!Equals [!Ref ApiVpcOriginId, '']]
+Resources:
+  Dashboard:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+  Artifacts:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireStagingArtifacts
+            Status: Enabled
+            ExpirationInDays: 7
+  OriginAccess:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-ui'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        Origins:
+          - Id: dashboard
+            DomainName: !GetAtt Dashboard.RegionalDomainName
+            OriginAccessControlId: !GetAtt OriginAccess.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+          - !If
+            - HasApi
+            - Id: api
+              DomainName: !Ref ApiOriginDomain
+              VpcOriginConfig:
+                VpcOriginId: !Ref ApiVpcOriginId
+            - !Ref AWS::NoValue
+        CacheBehaviors: !If
+          - HasApi
+          - - PathPattern: /api/v1/scans*
+              TargetOriginId: api
+              ViewerProtocolPolicy: https-only
+              AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+              CachedMethods: [GET, HEAD]
+              CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+              OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+          - !Ref AWS::NoValue
+        DefaultCacheBehavior:
+          TargetOriginId: dashboard
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+  DashboardPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Dashboard
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${Dashboard.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+Outputs:
+  DashboardBucket:
+    Value: !Ref Dashboard
+  DashboardURL:
+    Value: !Sub 'https://${Distribution.DomainName}'
+  PrivateArtifactBucket:
+    Value: !Ref Artifacts

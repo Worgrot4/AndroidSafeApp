@@ -1,0 +1,10 @@
+[analysis]
+max_apk_bytes = 104857600
+timeout_seconds = 120
+cpu_count = 1.0
+memory_bytes = 536870912
+max_extracted_bytes = 536870912
+max_entries = 10000
+max_compression_ratio = 100
+retention_days = 7
+allowed_extension = ".apk"

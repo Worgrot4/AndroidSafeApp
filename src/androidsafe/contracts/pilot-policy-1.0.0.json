@@ -1,0 +1,36 @@
+{
+  "policy_version": "1.0.0",
+  "purpose": "Validate a small parser pilot and define future split rules; no split is allocated here.",
+  "labels": {
+    "kind": "weak_vt_proxy",
+    "benign_detection_count": 0,
+    "malicious_minimum_detection_count": 10,
+    "ambiguous_detection_counts": [1, 9],
+    "missing_or_ambiguous": "exclude",
+    "scan_date_required": true,
+    "scan_age": "Report original scan dates and age; do not silently treat historical scans as current.",
+    "ground_truth": "Historical antivirus counts are weak labels, not verified benign/malware ground truth or family annotations."
+  },
+  "duplicates": {
+    "identity": "SHA-256 of actual APK bytes",
+    "exact_duplicates": "Reject repeated hashes in the validated pilot; deduplicate before future allocation.",
+    "conflicting_labels_for_same_hash": "Reject and resolve against source evidence; never choose a label automatically."
+  },
+  "split": {
+    "status": "policy_only_not_allocated",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "seed": 42,
+    "group_keys": ["sha256", "package_name", "explicit_related_group"],
+    "group_rule": "Connected components: any shared key links records transitively. A group belongs to exactly one partition.",
+    "relatedness_limits": "Package equality is a minimum grouping rule. Unknown repackaging, signing relationships and near-duplicates require further audit in T15; do not claim they were checked here.",
+    "allocation": "T15 allocates and locks the expanded corpus. Aim for label balance at group level; document attainable counts rather than splitting groups to force exact ratios.",
+    "small_pilot": "Use the entire pilot for parsing checks only. Do not claim held-out performance or force three partitions from this pilot.",
+    "fit_scope": "Fit preprocessing, scaling, imputation and model parameters on training data only.",
+    "validation_scope": "Use validation data for model selection, tuning and thresholds.",
+    "test_scope": "Keep the test partition untouched until the planned held-out evaluation.",
+    "pilot_reuse": "These inspected pilot samples must not enter the final test partition. Their related groups may be used for training or excluded, with that choice recorded in T15.",
+    "freeze": "Persist sample hashes, group IDs, label/source snapshot, policy version and seed. Label or membership changes require a new versioned manifest and leakage audit."
+  }
+}

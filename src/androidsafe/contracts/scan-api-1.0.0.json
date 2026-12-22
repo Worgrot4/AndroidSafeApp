@@ -1,0 +1,1112 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "AndroidSafe scan API contract",
+    "version": "1.0.0",
+    "description": "T09 interface definition for review. Endpoints, authentication, persistence and queue execution are not implemented by this document."
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/scans": {
+      "post": {
+        "operationId": "createScan",
+        "summary": "Admit one APK and create an owner-scoped asynchronous scan",
+        "description": "Authenticate before reading the upload. Accept exactly one file part named apk with a .apk filename; content must pass intake validation. Default file-byte limit is 104857600; bound multipart overhead separately. No URL downloads or archive bundles. Persist the scan and scheduling intent before returning 202. Each accepted request gets a new UUID, including duplicate sample hashes. Never expose cross-owner deduplication.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "apk"
+                ],
+                "properties": {
+                  "apk": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Persisted queued scan; poll Location for progress",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptedScan"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                },
+                "description": "/api/v1/scans/{scan_id}"
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing/extra parts or invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "invalid_request"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "unauthenticated"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "WWW-Authenticate": {
+                "required": true,
+                "schema": {
+                  "const": "Bearer"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Upload exceeds configured byte limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "payload_too_large"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported request or file type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "unsupported_media_type"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "APK failed admission; no scan accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "invalid_apk"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Admission limit reached; retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "rate_limited"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Cannot durably accept scan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "service_unavailable"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scans/{scan_id}": {
+      "get": {
+        "operationId": "getScan",
+        "summary": "Read an authenticated owner-scoped scan",
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ScanId"
+            }
+          }
+        ],
+        "description": "Return 404 for unknown, expired or other-owner scans with the same response shape. Check ownership on every read. Poll while scan is queued or analyzing, or explanation is pending; completed scan status alone does not mean explanation is complete. Never return storage paths or raw parser errors.",
+        "responses": {
+          "200": {
+            "description": "Current persisted scan snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scan"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed scan identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "invalid_request"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "unauthenticated"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "WWW-Authenticate": {
+                "required": true,
+                "schema": {
+                  "const": "Bearer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No accessible scan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "not_found"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Read limit reached; retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "rate_limited"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Scan storage unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiError"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "const": "service_unavailable"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token validation/issuer selected in T13; no anonymous reads. HTTPS required."
+      }
+    },
+    "schemas": {
+      "ScanId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+        "minLength": 36,
+        "maxLength": 36
+      },
+      "Sample": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sha256",
+          "size_bytes"
+        ],
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "FeatureSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "schema_fingerprint"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+          },
+          "schema_fingerprint": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "Model": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "version",
+          "artifact_sha256"
+        ],
+        "properties": {
+          "name": {
+            "enum": [
+              "random_forest",
+              "rbf_svm",
+              "gaussian_nb",
+              "logistic_regression"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "Score": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "value",
+          "positive_label",
+          "threshold",
+          "threshold_policy_version",
+          "calibration_version"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "calibrated_probability",
+              "decision_score"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "positive_label": {
+            "const": "malicious"
+          },
+          "threshold": {
+            "type": "number"
+          },
+          "threshold_policy_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+          },
+          "calibration_version": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "calibrated_probability"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "threshold": {
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "calibration_version": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "calibration_version": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Larger values mean more malicious evidence. The threshold has the same units as the value. Decision scores are not confidence percentages; calibrated probabilities require a versioned calibration artifact. No score is available before classification."
+      },
+      "Classification": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "verdict",
+          "score",
+          "model",
+          "feature_schema"
+        ],
+        "properties": {
+          "verdict": {
+            "enum": [
+              "benign",
+              "malicious"
+            ]
+          },
+          "score": {
+            "$ref": "#/components/schemas/Score"
+          },
+          "model": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "feature_schema": {
+            "$ref": "#/components/schemas/FeatureSchema"
+          }
+        }
+      },
+      "ScanError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "parse_failed",
+              "runtime_failed",
+              "invalid_result",
+              "model_unavailable",
+              "scan_timeout",
+              "internal_error"
+            ]
+          }
+        }
+      },
+      "ExplanationError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "provider_unavailable",
+              "timeout",
+              "budget_exceeded",
+              "invalid_response",
+              "internal_error"
+            ]
+          }
+        }
+      },
+      "Explanation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "text",
+          "error"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "not_requested",
+              "pending",
+              "completed",
+              "failed"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "error": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExplanationError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_requested"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "text": {
+                  "type": "null"
+                },
+                "error": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "pending"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "text": {
+                  "type": "null"
+                },
+                "error": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "completed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "text": {
+                  "type": "null"
+                },
+                "error": {
+                  "$ref": "#/components/schemas/ExplanationError"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Independent asynchronous state. It never determines or changes the classifier verdict. Text is untrusted plain text; escape it when displaying. Provider and grounding contracts are specified separately in T18/T24."
+      },
+      "Scan": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "api_version",
+          "scan_id",
+          "sample",
+          "created_at",
+          "updated_at",
+          "status",
+          "classification",
+          "error",
+          "explanation"
+        ],
+        "properties": {
+          "api_version": {
+            "const": "1.0.0"
+          },
+          "scan_id": {
+            "$ref": "#/components/schemas/ScanId"
+          },
+          "sample": {
+            "$ref": "#/components/schemas/Sample"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "analyzing",
+              "completed",
+              "failed"
+            ]
+          },
+          "classification": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Classification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScanError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "queued"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classification": {
+                  "type": "null"
+                },
+                "error": {
+                  "type": "null"
+                },
+                "explanation": {
+                  "properties": {
+                    "status": {
+                      "const": "not_requested"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "analyzing"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classification": {
+                  "type": "null"
+                },
+                "error": {
+                  "type": "null"
+                },
+                "explanation": {
+                  "properties": {
+                    "status": {
+                      "const": "not_requested"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "completed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classification": {
+                  "$ref": "#/components/schemas/Classification"
+                },
+                "error": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classification": {
+                  "type": "null"
+                },
+                "error": {
+                  "$ref": "#/components/schemas/ScanError"
+                },
+                "explanation": {
+                  "properties": {
+                    "status": {
+                      "const": "not_requested"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "api_version",
+          "error"
+        ],
+        "properties": {
+          "api_version": {
+            "const": "1.0.0"
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code"
+            ],
+            "properties": {
+              "code": {
+                "enum": [
+                  "invalid_request",
+                  "unauthenticated",
+                  "not_found",
+                  "payload_too_large",
+                  "unsupported_media_type",
+                  "invalid_apk",
+                  "rate_limited",
+                  "service_unavailable"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "AcceptedScan": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Scan"
+          },
+          {
+            "properties": {
+              "status": {
+                "const": "queued"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "x-state-transitions": {
+    "scan": {
+      "queued": [
+        "analyzing",
+        "failed"
+      ],
+      "analyzing": [
+        "completed",
+        "failed"
+      ],
+      "completed": [],
+      "failed": []
+    },
+    "explanation": {
+      "not_requested": [
+        "pending"
+      ],
+      "pending": [
+        "completed",
+        "failed"
+      ],
+      "completed": [],
+      "failed": []
+    }
+  },
+  "x-invariants": [
+    "Only RFC 8259 JSON with finite numbers and unique object keys is accepted.",
+    "created_at and updated_at are UTC timestamps; updated_at >= created_at and never regresses.",
+    "scan_id, sample, created_at and completed classification are immutable.",
+    "202 response status is queued; no classification or explanation content exists yet.",
+    "Verdict is malicious iff score.value >= score.threshold; larger scores mean more malicious.",
+    "Decision scores are not probabilities or percentages; no calibration is implied.",
+    "Feature schema version/fingerprint must match the extractor and loaded model.",
+    "Model artifact hash covers the versioned inference bundle including preprocessing.",
+    "Explanation can become pending only after completed classification and a routing decision.",
+    "not_requested means no explanation job is currently scheduled, including non-borderline scans.",
+    "Explanation updates cannot change scan status, score, verdict or model/schema identity.",
+    "Completed/failed explanation states are terminal; retries within pending are bounded by T19/T25.",
+    "Repeated delivery must not duplicate a committed classification or explanation.",
+    "Snapshot schemas validate individual documents; transition, time ordering, verdict/threshold and identity invariants must also be enforced by the future service.",
+    "Responses require Cache-Control: no-store; authenticated traffic requires HTTPS."
+  ]
+}

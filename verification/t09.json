@@ -1,0 +1,49 @@
+{
+  "task": "T09",
+  "status": "contract_ready_for_team_review",
+  "validation_date": "2026-11-13",
+  "validation_platform": "macOS",
+  "api_version": "1.0.0",
+  "openapi_version": "3.1.1",
+  "artifacts": {
+    "src/androidsafe/contracts/scan-api-1.0.0.json": "b78da448cb8baef043f6707d4b6ee3c42894f65e5ce83f51d9c758d415649e3e",
+    "tests/fixtures/scan_api/examples-1.0.0.json": "50586d7439e0dbf6d135b75bfa09907aaaf5bd1f13c80056a7b6aac3419c0939"
+  },
+  "checks": {
+    "openapi_specification_validation": "passed",
+    "json_schema_components_and_offline_references": "passed",
+    "contract_tests": {
+      "passed": 52,
+      "failed": 0
+    },
+    "full_suite": {
+      "passed": 360,
+      "skipped": 3,
+      "failed": 0,
+      "real_apktool_integration_enabled": true
+    },
+    "ruff": "passed",
+    "pip_check": "passed",
+    "diff_whitespace": "passed"
+  },
+  "defined": [
+    "Authenticated upload acceptance and owner-scoped scan polling interface",
+    "UUIDv4 scan ID, sample identity, UTC timestamps and scan lifecycle",
+    "Verdict, score semantics, threshold and model/feature version identities",
+    "Independent not_requested/pending/completed/failed explanation states",
+    "Fixed error codes, private responses and no cross-owner hash disclosure",
+    "Storage relationships and future service invariants"
+  ],
+  "not_implemented_by_this_task": [
+    "HTTP endpoints, token issuance/validation and access enforcement (T13)",
+    "Database tables/migrations (T12) and durable queue execution (T19)",
+    "Models, calibration, provider selection, explanation service and routing",
+    "T05 restricted worker provisioning and environment acceptance"
+  ],
+  "limitations": [
+    "Team agreement and approval have not been asserted",
+    "All response fixtures are synthetic; model/calibration versions are illustrative",
+    "Snapshot schema validation does not enforce cross-document service invariants",
+    "Local results do not establish remote CI or deployed behavior"
+  ]
+}

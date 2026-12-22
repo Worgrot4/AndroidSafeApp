@@ -1,0 +1,24 @@
+# boto3 is provided by the AWS Lambda Python runtime.
+androguard==4.1.3
+apkInspector>=1.1.7
+asn1crypto>=0.24.0
+colorama>=0.4.1
+cryptography
+dataset
+loguru
+lxml>=4.3.0
+mutf8
+networkx
+pydot>=1.4.1
+pygments>=2.3.1
+pyyaml
+defusedxml==0.7.1
+jsonschema>=4.18,<5.0
+joblib==1.6.0
+numpy>=1.24.1,<3
+psycopg[binary]>=3.2,<4
+python-dotenv>=1.0,<2.0
+scikit-learn==1.9.1
+scipy>=1.10,<2
+threadpoolctl==3.8.0
+typing-extensions>=4.0,<5

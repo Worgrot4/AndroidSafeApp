@@ -1,0 +1,351 @@
+{
+  "task": "T17",
+  "status": "completed_and_locally_verified",
+  "acceptance": "ready_for_review",
+  "verified_on": "2026-11-17",
+  "verified_at": "2026-11-17T22:28:52.641984+00:00",
+  "base_commit": "d7669ece5bac93d71f099d1ebb4293c062c82f2d",
+  "working_tree_changes_not_committed": true,
+  "protocol_version": "1.0.0",
+  "seed": 42,
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "cd1cf9a49bea68176fcf7de0954955556f0f0619b15355442f4ebb296fef192d",
+  "dataset_lock_sha256": "951e7d9dae58ec1dc939e160564a7325eb64d936701f87c8f6d7c45c8bb7d108",
+  "corpus_version": "1.0.0",
+  "corpus_manifest_sha256": "665f76831c79ba31966cc3d2e138ec6aec7e1e7d38f1a30717a35ce750bf59cd",
+  "schema_version": "1.0.0",
+  "schema_fingerprint": "592292c7a1585eca393b66e46b6c4ebd8a2a5ca9a46722865891e7adff0e396f",
+  "feature_names": [
+    "permission_read_sms",
+    "permission_send_sms",
+    "permission_receive_sms",
+    "permission_read_contacts",
+    "permission_write_contacts",
+    "permission_read_call_log",
+    "permission_write_call_log",
+    "permission_call_phone",
+    "permission_record_audio",
+    "permission_camera",
+    "permission_access_fine_location",
+    "permission_access_coarse_location",
+    "permission_read_phone_state",
+    "permission_internet",
+    "permission_access_network_state",
+    "permission_write_external_storage",
+    "permission_read_external_storage",
+    "permission_request_install_packages",
+    "permission_system_alert_window",
+    "permission_receive_boot_completed",
+    "api_reflection_count",
+    "api_dynamic_loading_count",
+    "api_crypto_count",
+    "api_native_call_count",
+    "obfuscated_string_count",
+    "manifest_activity_count",
+    "manifest_service_count",
+    "manifest_receiver_count",
+    "manifest_provider_count",
+    "has_native_library"
+  ],
+  "label_encoding": {
+    "benign": 0,
+    "malicious": 1
+  },
+  "train_rows": 7967,
+  "validation_rows": 993,
+  "train_labels": {
+    "0": 4055,
+    "1": 3912
+  },
+  "validation_labels": {
+    "0": 507,
+    "1": 486
+  },
+  "test_partition_read": false,
+  "test_predictions_or_metrics_computed": false,
+  "recipes": {
+    "gaussian_nb": {
+      "estimator": "GaussianNB",
+      "parameters": {
+        "priors": null,
+        "var_smoothing": 1e-09
+      },
+      "preprocessing": null
+    },
+    "logistic_regression": {
+      "estimator": "LogisticRegression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 5000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": {
+        "fit_partition": "train",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        },
+        "type": "StandardScaler"
+      }
+    },
+    "random_forest": {
+      "estimator": "RandomForestClassifier",
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": null
+    },
+    "rbf_svm": {
+      "estimator": "SVC",
+      "parameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 256,
+        "class_weight": null,
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": "deprecated",
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      },
+      "preprocessing": {
+        "fit_partition": "train",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        },
+        "type": "StandardScaler"
+      }
+    }
+  },
+  "models": {
+    "gaussian_nb": {
+      "calibrated": false,
+      "fit_and_verification_seconds": 0.011239,
+      "score_kind": "uncalibrated_positive_class_probability",
+      "serialized_prediction_replay_passed": true,
+      "status": "succeeded",
+      "training_only_scaler_verified": false,
+      "validation_metrics": {
+        "accuracy": 0.7109768378650554,
+        "confusion_matrix": {
+          "fn": 248,
+          "fp": 39,
+          "tn": 468,
+          "tp": 238
+        },
+        "f1": 0.6238532110091743,
+        "false_positive_rate": 0.07692307692307693,
+        "precision": 0.8592057761732852,
+        "recall": 0.4897119341563786,
+        "roc_auc": 0.8529110965008401
+      },
+      "warnings": []
+    },
+    "logistic_regression": {
+      "calibrated": false,
+      "fit_and_verification_seconds": 0.031785,
+      "score_kind": "decision_margin",
+      "serialized_prediction_replay_passed": true,
+      "status": "succeeded",
+      "training_only_scaler_verified": true,
+      "validation_metrics": {
+        "accuracy": 0.8539778449144008,
+        "confusion_matrix": {
+          "fn": 86,
+          "fp": 59,
+          "tn": 448,
+          "tp": 400
+        },
+        "f1": 0.8465608465608465,
+        "false_positive_rate": 0.11637080867850098,
+        "precision": 0.8714596949891068,
+        "recall": 0.823045267489712,
+        "roc_auc": 0.9400431002995104
+      },
+      "warnings": []
+    },
+    "random_forest": {
+      "calibrated": false,
+      "fit_and_verification_seconds": 1.586051,
+      "score_kind": "uncalibrated_positive_class_probability",
+      "serialized_prediction_replay_passed": true,
+      "status": "succeeded",
+      "training_only_scaler_verified": false,
+      "validation_metrics": {
+        "accuracy": 0.9375629405840886,
+        "confusion_matrix": {
+          "fn": 34,
+          "fp": 28,
+          "tn": 479,
+          "tp": 452
+        },
+        "f1": 0.9358178053830227,
+        "false_positive_rate": 0.055226824457593686,
+        "precision": 0.9416666666666667,
+        "recall": 0.9300411522633745,
+        "roc_auc": 0.9733301677746122
+      },
+      "warnings": []
+    },
+    "rbf_svm": {
+      "calibrated": false,
+      "fit_and_verification_seconds": 1.304139,
+      "score_kind": "decision_margin",
+      "serialized_prediction_replay_passed": true,
+      "status": "succeeded",
+      "training_only_scaler_verified": true,
+      "validation_metrics": {
+        "accuracy": 0.9103726082578046,
+        "confusion_matrix": {
+          "fn": 48,
+          "fp": 41,
+          "tn": 466,
+          "tp": 438
+        },
+        "f1": 0.9077720207253887,
+        "false_positive_rate": 0.08086785009861933,
+        "precision": 0.9144050104384134,
+        "recall": 0.9012345679012346,
+        "roc_auc": 0.9598643679840261
+      },
+      "warnings": []
+    }
+  },
+  "preprocessing_checks": {
+    "rbf_svm": {
+      "fit_partition": "train",
+      "fitted_rows": 7967,
+      "training_mean_and_variance_verified": true,
+      "unchanged_after_validation_and_reload": true
+    },
+    "logistic_regression": {
+      "fit_partition": "train",
+      "fitted_rows": 7967,
+      "training_mean_and_variance_verified": true,
+      "unchanged_after_validation_and_reload": true
+    },
+    "random_forest": {
+      "preprocessing": "none"
+    },
+    "gaussian_nb": {
+      "preprocessing": "none"
+    }
+  },
+  "validation_method": {
+    "positive_class": 1,
+    "negative_class": 0,
+    "labels": "Historical VT-count weak proxies",
+    "prediction_rule": "Unmodified estimator.predict; no tuned decision thresholds.",
+    "hyperparameter_search": false,
+    "calibration": false,
+    "threshold_tuning": false,
+    "deployment_model_selected": false
+  },
+  "runtime": {
+    "os": "Darwin",
+    "python": "3.12.16"
+  },
+  "dependencies": {
+    "cloudpickle": "3.1.2",
+    "joblib": "1.6.0",
+    "narwhals": "2.29.0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "checks": {
+    "python_full_suite": {
+      "passed": 417,
+      "skipped": 3,
+      "failed": 0,
+      "real_apktool_integration_enabled": true,
+      "skips": "Windows-specific DACL/junction cases",
+      "warnings": "One existing Starlette/AnyIO deprecation warning"
+    },
+    "ruff": "passed",
+    "pip_check": "passed",
+    "git_diff_check": "passed",
+    "reserved_test_file_guard_unit_and_actual_run": "passed",
+    "train_only_scaler_statistics": "passed",
+    "serialized_predictions_and_scores_replay": "passed",
+    "sealed_baseline_artifact_verification": "passed",
+    "remote_ci": "not run",
+    "cross_platform": "not verified locally"
+  },
+  "private_evidence": {
+    "root": ".private/models/baselines/v1",
+    "report.json": {
+      "sha256": "797a634669e222ee4e21cb12cb30d3d9bb04804b6e862cacd18646267f931139"
+    },
+    "lock.json": {
+      "sha256": "f85016651c86d141e37aef7f07c4950a4de238c29ea0f22fea53cef96f2a6c83"
+    },
+    "read-guard.json": {
+      "sha256": "c0b8dfb1e5d2bcce95beb8b8a9077fa31ac602827959bcd9fb65eebd2f64cca0"
+    },
+    "artifacts": {
+      "gaussian_nb.joblib": "97d30dc47b09206f67769844656c9185b6258811f97853e334ad564a3be5983a",
+      "logistic_regression.joblib": "5a8aa0d10fd8ce53c8433aa22be21f17369cbf086ffdfa241f530d70998c0398",
+      "protocol.json": "d783a3614c6fcdc71941b222a0c699f7badafb8cd4cdfc8ed53e5ec22917e947",
+      "random_forest.joblib": "be5b23441bb7c1055fe86b67d9842a54ae040fed77963e633b06babfc6124568",
+      "rbf_svm.joblib": "1099dde3a33b8151b7bc18bb9777a9d717b89ed5320f2aef965e0a0ab23f1399",
+      "scaler-audit.json": "1777e89001cc33d637376b74036ea99941438bcdc952dfb210b9747510b9f49b",
+      "validation-predictions.csv": "016c6ab7370299f769b3385248fe06d2cebcbd99be6913b9329f080123b0cf15"
+    }
+  },
+  "source_artifact_sha256": {
+    "src/androidsafe/baselines.py": "7411034bd8ec64cf2a797c0fef521d97ad8295351a35a29527162733fd5e023e",
+    "tests/test_baselines.py": "5f0ae9dd3d058df6b416215c83836fa5acde12e91d1d3cbffa5d598ad86e9ec9",
+    "docs/baselines.md": "059fbd20f5f7ccf01cae14c5161405eed43363472ac844bd0a4d63697726e580",
+    "requirements/ml-py312.lock": "8393d54b876768eac04012385edcbdb9b044277c975f692617340d8cce2f3d55"
+  },
+  "training_source_sha256": "7411034bd8ec64cf2a797c0fef521d97ad8295351a35a29527162733fd5e023e",
+  "limits": [
+    "Historical weak labels, small-APK selection bias and extraction exclusions are inherited from T15/T16.",
+    "Validation metrics are not final held-out performance or proof of deployment safety.",
+    "No calibrated confidence, LLM integration, final model selection or production adapter is supplied.",
+    "Validation scores are not final held-out results; test evaluation remains T30.",
+    "Model weights, scaler statistics and per-sample validation predictions remain private.",
+    "Joblib verification checks bytes/metadata, not publisher authenticity; only freshly generated trusted artifacts were deserialized.",
+    "The current API worker still requires a selected inference adapter; this task does not deploy these baselines."
+  ]
+}
