@@ -1,5 +1,15 @@
 # AndroidSafe
 
+## Contributors:
+Denis Musovski - dmusovsk@nyit.edu 
+Eddie Ouk - eouk@nyit.edu 
+Israel Velazquez - ivelazqu@nyit.edu 
+Jesiah Gilbert - jgilbe04@nyit.edu
+Refath Chowdhury - rchowd16@nyit.edu 
+
+## Faculty Advisor: 
+Prof. Wenjia Li - wli20@nyit.edu 
+
 AndroidSafe is a static-analysis pipeline for classifying Android APKs as benign or
 malicious. The first implementation milestone is a reproducible development environment
 and a versioned 30-feature contract shared by feature extraction and model inference.
