@@ -10,7 +10,9 @@ Refath Chowdhury - rchowd16@nyit.edu
 ```
 
 ## Faculty Advisor: 
+```
 Prof. Wenjia Li - wli20@nyit.edu 
+```
 
 AndroidSafe is a static-analysis pipeline for classifying Android APKs as benign or
 malicious. The first implementation milestone is a reproducible development environment
